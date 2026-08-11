@@ -1,3 +1,6 @@
+# Legacy dCloud/GitLab project kept locally for reference only - not published
+dcloud_automation/
+
 # Dependencies
 node_modules
 __pycache__

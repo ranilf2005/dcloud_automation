@@ -28,3 +28,92 @@
     max-height: 500px; 
     overflow-y: auto;
 }
+
+/* --------------------------------------------------------------------------
+   Styles ported from the dCloud automation lab guide
+   -------------------------------------------------------------------------- */
+
+/* Cisco-blue heading, matching the old lab guide's h3 accent colour. */
+.blue-heading,
+.md-typeset .blue-heading {
+    color: #00bceb;
+}
+
+/* State class used by the old lab guide to fold a block away. */
+.collapsed,
+.md-typeset .collapsed {
+    display: none;
+}
+
+/* Collapsible file blocks used by the appendix pages: <details class="file">. */
+.md-typeset details.file {
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 11px;
+    margin: .7em 0;
+    background: var(--md-code-bg-color);
+    overflow: hidden;
+    box-shadow: none;
+    font-size: inherit;
+    padding: 0;
+}
+
+.md-typeset details.file>summary {
+    cursor: pointer;
+    padding: 11px 15px;
+    font-size: .93rem;
+    font-weight: 600;
+    color: var(--md-default-fg-color);
+    background: none;
+    border: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    user-select: none;
+}
+
+.md-typeset details.file>summary::before,
+.md-typeset details.file>summary::after {
+    all: unset;
+}
+
+.md-typeset details.file>summary::-webkit-details-marker {
+    display: none;
+}
+
+.md-typeset details.file>summary::before {
+    content: "\203A";
+    color: #00bceb;
+    font-weight: 800;
+    transition: transform .15s;
+    display: inline-block;
+    flex: none;
+}
+
+.md-typeset details.file[open]>summary::before {
+    transform: rotate(90deg);
+}
+
+.md-typeset details.file>summary:hover {
+    background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset details.file>summary code {
+    color: #00bceb;
+    padding: .12em .5em;
+    border-radius: 5px;
+    font-size: .85em;
+}
+
+.md-typeset details.file>summary .file-desc {
+    color: var(--md-default-fg-color--light);
+    font-weight: 400;
+    font-size: .86rem;
+}
+
+.md-typeset details.file .highlight,
+.md-typeset details.file pre {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}

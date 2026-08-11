@@ -16,9 +16,3 @@ From your workstation open an RDP (Remote Desktop) session to the following host
 - Username: corp\demouser
 - Password: C1sco12345
 
-## Getting Started
-
-This lab leverages Cisco dCloud ...
-
-test 
-

@@ -2,6 +2,15 @@ nav:
   - Home: index.md
   - Lab:
       - Overview: overview.md
-      - Getting Started: getting_started.md
+      - Lab Guide: lab-guide.md
+      - Lab 1 · NetDevOps:
+          - Concepts & pipeline: lab1-netdevops.md
+          - Hands-on walkthrough: lab1-hands-on.md
+      - Lab 2 · Security IaC:
+          - Scenarios & topology: lab2-security-iac.md
+      - Reference:
+          - Cheat-sheet & creds: appendix.md
+          - Lab 1 · every file: appendix-lab1-files.md
+          - Lab 2 · every file: appendix-lab2-files.md
       - Conclusion: conclusion.md
   - Topologies: topologies.md
