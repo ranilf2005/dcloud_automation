@@ -34,10 +34,10 @@ jobs:
 
       - name: Publish
         run: |
-          aws s3 sync site s3://${{ env.AWS_S3_BUCKET_NAME }}/${{ github.event.repository.name }}
+          aws s3 sync site s3://${{ env.AWS_S3_BUCKET_NAME }}/9329fcc3f4
 
       - name: Invalidate CloudFront Cache
         if: env.CLOUDFRONT_DISTRIBUTION_ID != ''
         run: |
-          aws cloudfront create-invalidation --distribution-id ${{ env.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/${{ github.event.repository.name }}/*"
+          aws cloudfront create-invalidation --distribution-id ${{ env.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/9329fcc3f4/*"
         continue-on-error: true
