@@ -217,11 +217,204 @@
     applySidebarState();
   }
 
+  /* ---------- Clean sidebar: icons for pages and topics, single-line titles ---------- */
+  var TOOL_RULE = /python|terraform|ansible/i;
+  var ICON_RULES = [
+    [/^home$/i, "🏠"],
+    [/^lab$/i, "🧪"],
+    [/conclusion|related session/i, "🎓"],
+    [/^overview$|what you will do/i, "🧭"],
+    [/lab guide/i, "📘"],
+    [/netdevops|lab 1\b/i, "🛠️"],
+    [/secure firewall|security|lab 2\b/i, "🛡️"],
+    [/python/i, "🐍"],
+    [/terraform/i, "🏗️"],
+    [/ansible/i, "🤖"],
+    [/hands-on|walkthrough/i, "🧪"],
+    [/concept|pipeline|how .*works|how it works|framework|big picture/i, "⚙️"],
+    [/topolog|diagram/i, "🗺️"],
+    [/credential|cheat|creds/i, "🔑"],
+    [/environment|connect|workstation|access|code-server|ide\b/i, "🖥️"],
+    [/before you/i, "✅"],
+    [/use case/i, "🎯"],
+    [/clean ?up|destroy/i, "🧹"],
+    [/drift/i, "🌊"],
+    [/deploy/i, "🚀"],
+    [/verif|checklist|test|confirm/i, "🔍"],
+    [/troubleshoot|error|fix/i, "🧰"],
+    [/reference|appendix|every file|files/i, "📚"],
+    [/summary|achieved|complete|success|learn/i, "🏆"],
+    [/variable|prepare|edit/i, "📝"],
+    [/initiali[sz]e|init\b|install/i, "⚡"],
+    [/preview|plan/i, "👀"],
+    [/update|change/i, "✏️"],
+    [/create|add\b|build/i, "➕"],
+    [/explore|tour|structure/i, "🔎"],
+    [/goal|objective|scenario/i, "🎬"],
+    [/^part [a-z]\b/i, "📦"],
+    [/step/i, "👣"]
+  ];
+
+  // Page links may use tool icons (Python/Terraform/Ansible); page topics use task icons.
+  function iconFor(text, isTopic) {
+    for (var i = 0; i < ICON_RULES.length; i++) {
+      if (isTopic && TOOL_RULE.test(ICON_RULES[i][0].source)) continue;
+      if (ICON_RULES[i][0].test(text)) return ICON_RULES[i][1];
+    }
+    return "🔹";
+  }
+
+  function decorateLink(link, withIcon, isTopic) {
+    var label = link.querySelector(":scope > .md-ellipsis") || link.querySelector(".md-ellipsis");
+    if (!label || link.dataset.decorated) return;
+    link.dataset.decorated = "1";
+    var text = label.textContent.replace(/\s+/g, " ").trim();
+    link.setAttribute("title", text);
+    if (!withIcon) return;
+    var icon = document.createElement("span");
+    icon.className = "nav-ico";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = iconFor(text, isTopic);
+    label.insertAdjacentElement("beforebegin", icon);
+  }
+
+  function decorateSidebar() {
+    var sidebar = document.querySelector(".md-sidebar--primary");
+    if (!sidebar) return;
+    sidebar.classList.add("clean-sidebar");
+    sidebar.querySelectorAll(".md-nav--primary .md-nav__link").forEach(function (link) {
+      var inToc = link.closest(".md-nav--secondary");
+      if (!inToc) return decorateLink(link, true, false);
+      var depth = 0;
+      var nav = link.closest("nav.md-nav");
+      while (nav && nav !== inToc) {
+        depth++;
+        nav = nav.parentElement.closest("nav.md-nav");
+      }
+      decorateLink(link, depth === 0, true);
+    });
+  }
+
+  /* ---------- Collapsible sections and topics in the main content ---------- */
+  function isBoundary(el, level) {
+    if (!el) return true;
+    if (el.matches("nav.page-pager, .md-source-file, aside.md-source-file")) return true;
+    var m = /^H([1-6])$/.exec(el.tagName);
+    return !!m && Number(m[1]) <= level;
+  }
+
+  function wrapSections(container, level) {
+    var heads = Array.prototype.filter.call(container.children, function (el) {
+      return el.tagName === "H" + level;
+    });
+    heads.forEach(function (head) {
+      var body = document.createElement("div");
+      body.className = "sec-body sec-body--h" + level;
+      while (head.nextElementSibling && !isBoundary(head.nextElementSibling, level)) {
+        body.appendChild(head.nextElementSibling);
+      }
+      if (!body.children.length) return;
+      head.insertAdjacentElement("afterend", body);
+      head.classList.add("sec-head");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("role", "button");
+      head.setAttribute("aria-expanded", "true");
+      var chevron = document.createElement("span");
+      chevron.className = "sec-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      head.insertBefore(chevron, head.firstChild);
+      if (level === 2) wrapSections(body, 3);
+    });
+  }
+
+  function setSection(head, open) {
+    head.classList.toggle("sec-head--collapsed", !open);
+    head.setAttribute("aria-expanded", String(open));
+  }
+
+  function revealTarget(id) {
+    if (!id) return;
+    var target = document.getElementById(decodeURIComponent(id));
+    if (!target) return;
+    if (target.classList.contains("sec-head")) setSection(target, true);
+    var body = target.closest(".sec-body");
+    while (body) {
+      var head = body.previousElementSibling;
+      if (head && head.classList.contains("sec-head")) setSection(head, true);
+      body = body.parentElement.closest(".sec-body");
+    }
+    var details = target.closest("details");
+    while (details) {
+      details.open = true;
+      details = details.parentElement.closest("details");
+    }
+  }
+
+  function makeContentCollapsible() {
+    var article = document.querySelector("article.md-content__inner");
+    if (!article || article.dataset.sections) return;
+    article.dataset.sections = "1";
+    wrapSections(article, 2);
+    var heads = article.querySelectorAll(".sec-head");
+    if (!heads.length) return;
+
+    var h1 = article.querySelector("h1");
+    var bar = document.createElement("div");
+    bar.className = "content-bulk";
+    bar.innerHTML =
+      '<span class="content-bulk__label">Sections</span>' +
+      '<button type="button" data-sec="expand">⊞ Expand all</button>' +
+      '<button type="button" data-sec="collapse">⊟ Collapse all</button>';
+    bar.addEventListener("click", function (event) {
+      var action = event.target.getAttribute("data-sec");
+      if (!action) return;
+      var open = action === "expand";
+      article.querySelectorAll(".sec-head").forEach(function (h) {
+        setSection(h, open);
+      });
+      article.querySelectorAll("details").forEach(function (d) {
+        d.open = open;
+      });
+    });
+    (h1 || article.firstElementChild).insertAdjacentElement(h1 ? "afterend" : "beforebegin", bar);
+
+    article.addEventListener("click", function (event) {
+      var head = event.target.closest(".sec-head");
+      if (!head || event.target.closest("a")) return;
+      setSection(head, head.classList.contains("sec-head--collapsed"));
+    });
+    article.addEventListener("keydown", function (event) {
+      var head = event.target.closest(".sec-head");
+      if (!head || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      setSection(head, head.classList.contains("sec-head--collapsed"));
+    });
+
+    // Start with the main sections collapsed so the page reads as an outline.
+    article.querySelectorAll("h2.sec-head").forEach(function (h) {
+      setSection(h, false);
+    });
+    revealTarget(location.hash.slice(1));
+  }
+
+  // Following a link to a heading always opens the section that contains it.
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest('a[href*="#"]');
+    if (!link) return;
+    var url = new URL(link.href, location.href);
+    if (url.pathname === location.pathname && url.hash) revealTarget(url.hash.slice(1));
+  }, true);
+  window.addEventListener("hashchange", function () {
+    revealTarget(location.hash.slice(1));
+  });
+
   function init() {
     var content = document.querySelector(".md-content") || document;
     addInlineCopyButtons(content);
     colourCommands(content);
     makeTocCollapsible();
+    decorateSidebar();
+    makeContentCollapsible();
     addSidebarToggle();
   }
 
