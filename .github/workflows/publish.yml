@@ -35,6 +35,8 @@ jobs:
       - name: Publish
         run: |
           aws s3 sync site s3://${{ env.AWS_S3_BUCKET_NAME }}/9329fcc3f4 --delete
+          # Make browsers re-check pages and the search index on every visit, so students never see a stale guide
+          aws s3 cp site s3://${{ env.AWS_S3_BUCKET_NAME }}/9329fcc3f4 --recursive --exclude "*" --include "*.html" --include "*.json" --cache-control "no-cache"
 
       - name: Invalidate CloudFront Cache
         if: env.CLOUDFRONT_DISTRIBUTION_ID != ''
