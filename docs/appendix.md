@@ -6,7 +6,8 @@ description: Credentials, a copy-paste command cheat-sheet, and a troubleshootin
 # Appendix
 
 > Quick reference for both labs. See the [Lab Guide](lab-guide.md) for lab access,
-> [Lab 1](lab1-netdevops.md), and [Lab 2](lab2-security-iac.md).
+> [Lab 1](lab1-netdevops.md), and Lab 2 ([Python](lab2-python.md) ·
+> [Terraform](lab2-terraform.md) · [Ansible](lab2-ansible.md)).
 
 ## Appendix A — Credentials
 
@@ -14,10 +15,12 @@ description: Credentials, a copy-paste command cheat-sheet, and a troubleshootin
 |--------|------|----------|
 | code-server / GitLab / devbox / CML | see the [Lab Guide access table](lab-guide.md#lab-environment-access) | `C1sco12345` |
 | Routers `csr1000v-0` / `iosv-1` | `admin` | `C1sco12345` |
-| FMC & FTD | `admin` | `Cisco@123` |
+| FMC (`https://198.18.1.10`) & FTD | `admin` | `Cisco@123` |
+| Lab 2 workstation VM console (`198.18.1.18`) | `cisco` | `C1sco12345` |
 
-> Secrets are **never** committed. Terraform reads `TF_VAR_fmc_password`, the REST
-> script reads `FMC_PASSWORD`, and Ansible reads `FMC_PASSWORD` (or `ansible-vault`).
+> Secrets are **never** committed. Lab 2 keeps them in `python/.env`,
+> `terraform/terraform.tfvars` and `ansible/group_vars/all.yml` — all local to the lab
+> workstation (use `ansible-vault` or CI/CD secrets in production).
 
 ## Appendix B — Command cheat-sheet
 
@@ -27,12 +30,13 @@ cd ~/automation_projects/clmel26_automation && source .venv/bin/activate
 ansible-playbook ansible/playbooks/validate_vlans.yml        # offline intent check
 pyats run job jobs/smoke_job.py --testbed-file testbed/testbed.yaml   # on devbox
 
-# ---- Lab 2: Security IaC ----
-cd ~/automation_projects/cisco_security_iac && source .venv/bin/activate
-( cd terraform && terraform init && terraform validate )     # Terraform
-python rest_api/fmc_access_policy.py --dry-run && ( cd rest_api && pytest )   # REST
-( cd ansible && ansible-galaxy collection install -r requirements.yml \
-  && ansible-playbook create_access_policy.yml --syntax-check )              # Ansible
+# ---- Lab 2: Secure Firewall Automation ----
+cd ~/secure-firewall-automation-starter && source fw/bin/activate
+export PYTHONPATH=$PWD/python
+python3 python/inventory/get_inventory.py                     # Part 1: inventory
+python3 python/objects/create_objects.py inputs/objects.csv   # Part 1: objects
+( cd terraform && terraform init && terraform plan )          # Part 2: Terraform
+ansible-playbook -i ansible/inventory.yml ansible/playbooks/get_domain.yml   # Part 3: Ansible
 ```
 
 ## Appendix C — Troubleshooting
@@ -40,7 +44,9 @@ python rest_api/fmc_access_policy.py --dry-run && ( cd rest_api && pytest )   # 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | Pipeline fails at ping `192.168.1.1` | **Intentional** — interface on `iosv-0` is shut | `no shutdown` it (Lab 1.7) |
-| `terraform init` can't download provider | No internet from host | Check proxy / registry reachability |
 | pyATS SSH fails to a router | Legacy KEX/host-key | Already handled in `testbed.yaml` `ssh_options` |
-| Ansible/REST auth error | Wrong `FMC_PASSWORD` | `export FMC_PASSWORD='Cisco@123'` |
+| `terraform plan` → `401` | `fmc_password` still `changeme` | Set it in `terraform/terraform.tfvars` |
+| `ModuleNotFoundError: common` (Lab 2) | `PYTHONPATH` not set | `export PYTHONPATH=$PWD/python` from the project root |
+| Ansible `'domain_uuid' is undefined` | UUID not in `group_vars/all.yml` | Add it from `get_domain.yml` output |
+| FMC rules created but no traffic change | Not deployed | FMC ▸ **Deploy** ▸ select FTD ▸ **Deploy** |
 | code-server hidden files showing | — | `files.exclude` hides dotfiles; reload the tab |

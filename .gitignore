@@ -1,6 +1,9 @@
 # Legacy dCloud/GitLab project kept locally for reference only - not published
 dcloud_automation/
 
+# Source Word documents for the Lab 2 guide - converted to docs/lab2-*.md, not published
+fmc_ftd_automation_word/
+
 # Dependencies
 node_modules
 __pycache__

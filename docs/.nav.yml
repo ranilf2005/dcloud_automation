@@ -6,11 +6,12 @@ nav:
       - Lab 1 · NetDevOps:
           - Concepts & pipeline: lab1-netdevops.md
           - Hands-on walkthrough: lab1-hands-on.md
-      - Lab 2 · Security IaC:
-          - Scenarios & topology: lab2-security-iac.md
+      - Lab 2 · Secure Firewall Automation:
+          - Part 1 · Python & REST API: lab2-python.md
+          - Part 2 · Terraform: lab2-terraform.md
+          - Part 3 · Ansible: lab2-ansible.md
       - Reference:
           - Cheat-sheet & creds: appendix.md
           - Lab 1 · every file: appendix-lab1-files.md
-          - Lab 2 · every file: appendix-lab2-files.md
       - Conclusion: conclusion.md
   - Topologies: topologies.md

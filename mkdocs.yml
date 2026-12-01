@@ -14,6 +14,8 @@ theme:
     - navigation.footer
     - search.suggest
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
     - toc.integrate
   custom_dir: docs/overrides
   palette:
@@ -82,6 +84,13 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

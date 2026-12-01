@@ -117,3 +117,128 @@
     border-radius: 0;
     box-shadow: none;
 }
+
+/* --------------------------------------------------------------------------
+   Pastel theme for admonitions, tables and step headings (Lab 2 pages)
+   -------------------------------------------------------------------------- */
+:root {
+    --pastel-blue: #e3f0ff;
+    --pastel-blue-bd: #8ab8f0;
+    --pastel-green: #e3f7ea;
+    --pastel-green-bd: #7cc99a;
+    --pastel-yellow: #fff7dc;
+    --pastel-yellow-bd: #e9c766;
+    --pastel-pink: #fde8ec;
+    --pastel-pink-bd: #ee9aac;
+    --pastel-purple: #efe8fb;
+    --pastel-purple-bd: #b49be6;
+    --pastel-teal: #e0f6f6;
+    --pastel-teal-bd: #79c8c8;
+    --pastel-peach: #ffeede;
+    --pastel-peach-bd: #f2b07c;
+}
+
+[data-md-color-scheme="slate"] {
+    --pastel-blue: #1d2b40;
+    --pastel-green: #1b3226;
+    --pastel-yellow: #3a3320;
+    --pastel-pink: #3c2129;
+    --pastel-purple: #2b2440;
+    --pastel-teal: #193434;
+    --pastel-peach: #3d2b1d;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+    border-width: 0 0 0 4px;
+    border-radius: 10px;
+    box-shadow: none;
+    font-size: .78rem;
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+    border-radius: 0 10px 0 0;
+}
+
+.md-typeset :is(.admonition, details):is(.note, .abstract, .summary, .tldr) {
+    background: var(--pastel-blue); border-color: var(--pastel-blue-bd);
+}
+.md-typeset :is(.admonition, details):is(.info, .todo) {
+    background: var(--pastel-teal); border-color: var(--pastel-teal-bd);
+}
+.md-typeset :is(.admonition, details):is(.tip, .hint, .success, .check, .done) {
+    background: var(--pastel-green); border-color: var(--pastel-green-bd);
+}
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention, .question, .help, .faq) {
+    background: var(--pastel-yellow); border-color: var(--pastel-yellow-bd);
+}
+.md-typeset :is(.admonition, details):is(.danger, .error, .failure, .fail, .missing, .bug) {
+    background: var(--pastel-pink); border-color: var(--pastel-pink-bd);
+}
+.md-typeset :is(.admonition, details):is(.example, .quote, .cite) {
+    background: var(--pastel-purple); border-color: var(--pastel-purple-bd);
+}
+
+/* Title strip: keep it light and readable. */
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+    background: rgba(255, 255, 255, .45);
+}
+[data-md-color-scheme="slate"] .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+    background: rgba(0, 0, 0, .18);
+}
+
+/* Pastel table headers and zebra rows. */
+.md-typeset table:not([class]) {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset table:not([class]) th {
+    background: var(--pastel-blue);
+    color: var(--md-default-fg-color);
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+    background: var(--md-default-fg-color--lightest);
+}
+
+/* Step headings get a pastel pill on the left. */
+.md-typeset h3.step,
+.md-typeset .step-heading {
+    background: var(--pastel-purple);
+    border-left: 4px solid var(--pastel-purple-bd);
+    border-radius: 8px;
+    padding: .35em .7em;
+}
+
+/* Small status badges: <span class="badge ok">PASS</span>. */
+.md-typeset .badge {
+    display: inline-block;
+    padding: .05em .6em;
+    border-radius: 999px;
+    font-size: .75em;
+    font-weight: 700;
+    letter-spacing: .02em;
+    vertical-align: middle;
+    background: var(--pastel-blue);
+    border: 1px solid var(--pastel-blue-bd);
+}
+.md-typeset .badge.ok { background: var(--pastel-green); border-color: var(--pastel-green-bd); }
+.md-typeset .badge.warn { background: var(--pastel-yellow); border-color: var(--pastel-yellow-bd); }
+.md-typeset .badge.bad { background: var(--pastel-pink); border-color: var(--pastel-pink-bd); }
+.md-typeset .badge.done { background: var(--pastel-peach); border-color: var(--pastel-peach-bd); }
+
+/* Screenshots: soft frame. */
+.md-typeset img.shot,
+.md-typeset .glightbox img {
+    border-radius: 8px;
+    border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* Content tabs: pastel active label. */
+.md-typeset .tabbed-labels > label {
+    border-radius: 8px 8px 0 0;
+}
+.md-typeset .tabbed-labels > label:hover {
+    background: var(--pastel-blue);
+}

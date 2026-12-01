@@ -11,15 +11,17 @@ flowchart LR
   csr ---|G2 10.1.1.1 → 10.1.1.2 G0/1| iosv0[iosv-0 · middle router<br/>Loopback2 192.168.1.1<br/>shutdown by default]
 ```
 
-## Lab 2 — Cisco Security IaC (FMC/FTD)
+## Lab 2 — Secure Firewall Automation (dCloud FMC/FTD)
+
+![dCloud topology for Lab 2](images/lab2/common-01.png)
 
 ```mermaid
 flowchart LR
-  ext[ext-conn-0] --- sw[iosvl2-0<br/>L2 switch]
-  sw -->|G0/1 · Mgmt0/0| ftd[ftdv-0<br/>FTD firewall]
-  sw -->|G0/2 · G0/0| ftd
-  sw -->|G0/3| fmc[fmcv-0<br/>FMC manager]
-  ftd -->|G0/1 · 10.1.1.1/24| usw[unmanaged-switch-0]
-  usw --- ubuntu[ubuntu-0<br/>10.1.1.4]
-  usw --- chrome[chrome-0<br/>10.1.1.2]
+  ws["ubuntu2604 · Code Server & GitLab<br/>198.18.1.18 (your workstation)"] -->|REST API| fmc["fmcv764 · FMC 7.6<br/>198.18.1.10"]
+  fmc -->|manages / deploys| ftd["ftdv764 · FTD"]
+  out["Internet / mgmt<br/>198.18.1.0/24"] --- ftd
+  ftd --- lan["LAN (inside)<br/>198.18.2.0/24"]
+  lan --- host["ubuntu2604-LAN<br/>198.18.2.10"]
 ```
+
+See [Lab 2 · Part 1 › Lab environment](lab2-python.md#lab-environment) for the full host and credential tables.

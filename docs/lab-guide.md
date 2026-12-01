@@ -15,7 +15,7 @@ description: Overview, lab access, and the code-server IDE — begin here, then 
 > | # | Lab | Tech | Folder |
 > |---|-----|------|--------|
 > | 1 | **NetDevOps CI/CD** — routers as code | pyATS · Ansible · GitLab CI/CD | `clmel26_automation/` |
-> | 2 | **Cisco Security IaC** — FMC/FTD firewall as code | Terraform · REST API · Ansible | `cisco_security_iac/` |
+> | 2 | **Secure Firewall Automation** — FMC/FTD as code | Python REST API · Terraform · Ansible | `~/secure-firewall-automation-starter/` |
 
 <div class="grid cards" markdown>
 
@@ -37,14 +37,32 @@ description: Overview, lab access, and the code-server IDE — begin here, then 
 
     [:octicons-arrow-right-24: Open](lab1-hands-on.md)
 
--   __Lab 2 · Scenarios & topology__
+-   __Lab 2 · Part 1 — Python & REST API__
 
     ---
 
-    FMC/FTD firewall as code — the same access policy three ways, with Terraform,
-    REST API, and Ansible.
+    Inventory, objects, services, access rules, deployment and a compliance
+    report — Secure Firewall automation with Python.
 
-    [:octicons-arrow-right-24: Open](lab2-security-iac.md)
+    [:octicons-arrow-right-24: Open](lab2-python.md)
+
+-   __Lab 2 · Part 2 — Terraform__
+
+    ---
+
+    FMC objects as code — plan, apply, update, detect drift, scale with
+    `for_each`, and destroy.
+
+    [:octicons-arrow-right-24: Open](lab2-terraform.md)
+
+-   __Lab 2 · Part 3 — Ansible__
+
+    ---
+
+    Playbooks with the `cisco.fmcansible` collection — read domains, objects and
+    zones, then create an object.
+
+    [:octicons-arrow-right-24: Open](lab2-ansible.md)
 
 -   __Reference · Cheat-sheet & creds__
 
@@ -62,14 +80,6 @@ description: Overview, lab access, and the code-server IDE — begin here, then 
     Every file in `clmel26_automation/`, in full, with a short note on what it does.
 
     [:octicons-arrow-right-24: Open](appendix-lab1-files.md)
-
--   __Appendix · Lab 2 files__
-
-    ---
-
-    Every file in `cisco_security_iac/`, in full, with a short note on what it does.
-
-    [:octicons-arrow-right-24: Open](appendix-lab2-files.md)
 
 </div>
 
@@ -107,6 +117,7 @@ Everything runs on a workstation you can reach in the browser — no local insta
 | **GitLab** (CI/CD + Pages) | `http://198.18.1.18:8929` | `root` / `C1sco12345` |
 | Devbox (lab automation host) | `198.18.1.4` | `cisco` / `C1sco12345` |
 | Cisco CML (virtual topology) | `https://198.18.1.2` | `admin` / `C1sco12345` |
+| **Secure Firewall FMC** (Lab 2) | `https://198.18.1.10` | `admin` / `Cisco@123` |
 
 > **Tip:** Open **code-server** first. It opens straight into `/home/cisco/` with a
 > dark theme and all language extensions (Python, Ansible, Terraform, YAML, XML,
@@ -129,7 +140,7 @@ labs** happen here; there is nothing to install on your laptop.
 | Password | `C1sco12345` |
 | Version | code-server 4.129.0 (VS Code 1.129) |
 | Opens in | `/home/cisco/` with a dark theme |
-| Projects | `~/automation_projects/clmel26_automation/` and `~/automation_projects/cisco_security_iac/` |
+| Projects | `~/automation_projects/clmel26_automation/` (Lab 1) and `~/secure-firewall-automation-starter/` (Lab 2) |
 
 **Pre-installed language support:** Python (Ruff, Black, Flake8, Mypy, debugpy),
 Ansible, Terraform / HCL, YAML, XML, JSON, Jinja2, HTML/CSS, Docker, GitLab
@@ -152,7 +163,7 @@ and auto-completed out of the box.
 
 1. **Edit** an intent file — for example
    `clmel26_automation/ansible/vars/vlans.yml` or a file under
-   `cisco_security_iac/` — and save with `Ctrl+S`.
+   `secure-firewall-automation-starter/` — and save with `Ctrl+S`.
 2. **Test / validate** from the integrated terminal (pyATS, `ansible-playbook`,
    `terraform validate`, `pytest`, …).
 3. **Commit and push** using the built-in **Source Control** panel or `git` in the
