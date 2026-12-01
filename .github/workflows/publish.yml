@@ -34,7 +34,7 @@ jobs:
 
       - name: Publish
         run: |
-          aws s3 sync site s3://${{ env.AWS_S3_BUCKET_NAME }}/9329fcc3f4
+          aws s3 sync site s3://${{ env.AWS_S3_BUCKET_NAME }}/9329fcc3f4 --delete
 
       - name: Invalidate CloudFront Cache
         if: env.CLOUDFRONT_DISTRIBUTION_ID != ''
