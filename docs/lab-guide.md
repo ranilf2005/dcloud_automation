@@ -111,6 +111,8 @@ flowchart LR
 
 Everything runs on a workstation you can reach in the browser — no local install.
 
+<div class="creds" markdown>
+
 | Service | URL / address | Credentials |
 |---------|---------------|-------------|
 | **code-server** (browser VS Code) | `https://198.18.1.18:8080` | password `C1sco12345` |
@@ -118,6 +120,9 @@ Everything runs on a workstation you can reach in the browser — no local insta
 | Devbox (lab automation host) | `198.18.1.4` | `cisco` / `C1sco12345` |
 | Cisco CML (virtual topology) | `https://198.18.1.2` | `admin` / `C1sco12345` |
 | **Secure Firewall FMC** (Lab 2) | `https://198.18.1.10` | `admin` / `Cisco@123` |
+
+</div>
+
 
 > **Tip:** Open **code-server** first. It opens straight into `/home/cisco/` with a
 > dark theme and all language extensions (Python, Ansible, Terraform, YAML, XML,
@@ -134,6 +139,8 @@ Open a terminal in code-server (**Terminal ▸ New Terminal**) for every command
 running in your browser**. All editing, terminals, Git, and test runs for **both
 labs** happen here; there is nothing to install on your laptop.
 
+<div class="creds" markdown>
+
 | Property | Value |
 |----------|-------|
 | URL | **https://198.18.1.18:8080** (self-signed TLS — accept the warning once) |
@@ -141,6 +148,9 @@ labs** happen here; there is nothing to install on your laptop.
 | Version | code-server 4.129.0 (VS Code 1.129) |
 | Opens in | `/home/cisco/` with a dark theme |
 | Projects | `~/automation_projects/clmel26_automation/` (Lab 1) and `~/secure-firewall-automation-starter/` (Lab 2) |
+
+</div>
+
 
 **Pre-installed language support:** Python (Ruff, Black, Flake8, Mypy, debugpy),
 Ansible, Terraform / HCL, YAML, XML, JSON, Jinja2, HTML/CSS, Docker, GitLab

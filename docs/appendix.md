@@ -11,12 +11,17 @@ description: Credentials, a copy-paste command cheat-sheet, and a troubleshootin
 
 ## Appendix A — Credentials
 
+<div class="creds" markdown>
+
 | System | User | Password |
 |--------|------|----------|
 | code-server / GitLab / devbox / CML | see the [Lab Guide access table](lab-guide.md#lab-environment-access) | `C1sco12345` |
 | Routers `csr1000v-0` / `iosv-1` | `admin` | `C1sco12345` |
 | FMC (`https://198.18.1.10`) & FTD | `admin` | `Cisco@123` |
 | Lab 2 workstation VM console (`198.18.1.18`) | `cisco` | `C1sco12345` |
+
+</div>
+
 
 > Secrets are **never** committed. Lab 2 keeps them in `python/.env`,
 > `terraform/terraform.tfvars` and `ansible/group_vars/all.yml` — all local to the lab

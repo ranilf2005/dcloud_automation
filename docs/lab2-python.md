@@ -104,6 +104,8 @@ flowchart TB
 
 ### Credentials
 
+<div class="creds" markdown>
+
 | System | Address | Username | Password |
 |--------|---------|----------|----------|
 | Ubuntu 26.04 workstation (VM console) | `198.18.1.18` | `cisco` | `C1sco12345` |
@@ -112,6 +114,9 @@ flowchart TB
 | **Secure Firewall FMC and FTD** | `https://198.18.1.10` | `admin` | `Cisco@123` |
 | Cisco CML | `https://198.18.1.2` | `admin` | `C1sco12345` |
 | Routers (`csr1000v-0`, `iosv-1`, `iosv-0`) | — | `admin` | `C1sco12345` |
+
+</div>
+
 
 ---
 
@@ -338,7 +343,7 @@ and wrote the output files.
 
 ### Verify USE CASE 1
 
-**1 — List the output files**
+#### 1 — List the output files
 
 ```bash
 ls -l outputs/reports
@@ -347,7 +352,7 @@ ls -l outputs/reports
 ![ls -l outputs/reports](images/lab2/common-14.png)
 *Figure 16 — Six JSON files were written: access policies, devices, domains, host objects, network objects and security zones.*
 
-**2 — Open a file and inspect it**
+#### 2 — Open a file and inspect it
 
 ```bash
 python3 -m json.tool outputs/reports/domains.json | less
@@ -369,7 +374,7 @@ python3 -m json.tool outputs/reports/security_zones.json | less
 ![Inspecting the JSON reports](images/lab2/common-17.png)
 *Figure 18 — Inspect each report. You need the **access policy `id`** from `access_policies.json` and the zone names from `security_zones.json`.*
 
-**3 — Compare with the FMC GUI (optional)**
+#### 3 — Compare with the FMC GUI (optional)
 
 | Report file | Where to find it in FMC |
 |-------------|------------------------|
@@ -435,7 +440,7 @@ If they match, USE CASE 1 is fully verified. :tada:
     | `DB1_HOST` | Host | `10.10.30.10` |
     | `DNS1` | Host | `192.168.1.53` |
 
-**4.1 — Validate the CSV (offline)**
+#### 4.1 — Validate the CSV (offline)
 
 ```bash
 python3 python/objects/validate_objects.py inputs/objects.csv
@@ -446,7 +451,7 @@ python3 python/objects/validate_objects.py inputs/objects.csv
 
 If the result is **Validation PASSED**, continue. If it fails, the script tells you the row and the problem.
 
-**4.2 — Create the objects on FMC**
+#### 4.2 — Create the objects on FMC
 
 ```bash
 python3 python/objects/create_objects.py inputs/objects.csv
@@ -463,7 +468,7 @@ missing ones, and wrote the result file.
 
 ### Verify USE CASE 2
 
-**1 — Open the result file**
+#### 1 — Open the result file
 
 ```bash
 column -s, -t < outputs/reports/objects_result.csv
@@ -474,7 +479,7 @@ column -s, -t < outputs/reports/objects_result.csv
 ![objects_result.csv in code-server](images/lab2/python-22.png)
 *Figure 22 — `objects_result.csv`: all four objects show **CREATED**.*
 
-**2 — Confirm in the FMC GUI**
+#### 2 — Confirm in the FMC GUI
 
 Go to **Objects ▸ Object Management ▸ Network** and find the objects from `inputs/objects.csv`.
 Check the **name**, **type**, **IP or subnet** and **description**.
@@ -482,7 +487,7 @@ Check the **name**, **type**, **IP or subnet** and **description**.
 ![Objects in FMC Object Management](images/lab2/python-23.png)
 *Figure 23 — The new objects in FMC Object Management.*
 
-**3 — Re-run the create script (idempotency test)**
+#### 3 — Re-run the create script (idempotency test)
 
 ```bash
 python3 python/objects/create_objects.py inputs/objects.csv
@@ -495,7 +500,7 @@ python3 python/objects/create_objects.py inputs/objects.csv
     Automation is often re-run, for example by a pipeline or after a partial failure. A script that
     **checks before it creates** can be run any number of times and always ends in the same state.
 
-**4 — Compare against the API inventory**
+#### 4 — Compare against the API inventory
 
 ```bash
 python3 python/inventory/get_inventory.py
@@ -528,7 +533,7 @@ The new objects now appear in the API inventory as well.
 
 **Goal:** create FMC **protocol-port** objects (services) such as `TCP/443` from `inputs/services.csv`.
 
-**5.1 — Validate**
+#### 5.1 — Validate
 
 ```bash
 python3 python/services/validate_services.py inputs/services.csv
@@ -537,7 +542,7 @@ python3 python/services/validate_services.py inputs/services.csv
 ![validate_services.py](images/lab2/python-26.png)
 *Figure 25 — `Validation PASSED`: every row has a valid protocol and port.*
 
-**5.2 — Create**
+#### 5.2 — Create
 
 ```bash
 python3 python/services/create_services.py inputs/services.csv
@@ -551,7 +556,7 @@ python3 python/services/create_services.py inputs/services.csv
 
 ### Verify USE CASE 3
 
-**1 — Open the result file**
+#### 1 — Open the result file
 
 ```bash
 column -s, -t < outputs/reports/services_result.csv
@@ -560,14 +565,14 @@ column -s, -t < outputs/reports/services_result.csv
 ![services_result.csv](images/lab2/python-29.png)
 *Figure 28 — `DNS_UDP` → `UDP/53`, `HTTPS_TCP` → `TCP/443`, `MYSQL_TCP` → `TCP/3306`, all **CREATED**.*
 
-**2 — Verify in the FMC GUI**
+#### 2 — Verify in the FMC GUI
 
 Go to **Objects ▸ Object Management ▸ Port** and confirm the **name**, **protocol**, **port** and **description**.
 
 ![Port objects in FMC](images/lab2/python-30.png)
 *Figure 29 — The new port objects in FMC.*
 
-**3 — Re-run the create script**
+#### 3 — Re-run the create script
 
 ```bash
 python3 python/services/create_services.py inputs/services.csv
@@ -592,7 +597,7 @@ reference the zones, objects and services you created in the previous steps.
     cat inputs/rules.csv
     ```
 
-**6.1 — Validate the rules (checks against FMC)**
+#### 6.1 — Validate the rules (checks against FMC)
 
 ```bash
 python3 python/policy/validate_rules.py inputs/rules.csv
@@ -622,7 +627,7 @@ Unlike the object and service validators, this one **logs in to FMC** and checks
 ![Validation PASSED for rules](images/lab2/python-33.png)
 *Figure 32 — `Validation PASSED`: every zone, object and service in the CSV exists on FMC.*
 
-**6.2 — Create the rules**
+#### 6.2 — Create the rules
 
 ```bash
 python3 python/policy/create_rules.py inputs/rules.csv
@@ -636,7 +641,7 @@ python3 python/policy/create_rules.py inputs/rules.csv
 
 ### Verify USE CASE 4
 
-**1 — Check the result file**
+#### 1 — Check the result file
 
 ```bash
 column -s, -t < outputs/reports/rules_result.csv
@@ -653,7 +658,7 @@ ALLOW_DNS         CREATED  Access rule created
 Run `create_rules.py` again and the result changes to `SKIP   Rule already exists`. :point_right: This
 confirms **idempotency**, an important sign of mature automation.
 
-**2 — Verify in the FMC GUI**
+#### 2 — Verify in the FMC GUI
 
 Go to **Policies ▸ Access Control** and open your policy (the one in `ACCESS_POLICY_ID`, here `access_policy_1`).
 
@@ -705,14 +710,14 @@ source and destination object, service, action (Allow/Block), **logging enabled*
 
 It **does not change FMC**. It only reads data and writes a report.
 
-**8.1 — Check `python/.env`**
+#### 8.1 — Check `python/.env`
 
 `ACCESS_POLICY_ID` is required, because the script inspects the rules in that policy.
 
 ![.env for compliance](images/lab2/python-39.png)
 *Figure 38 — `FMC_HOST`, credentials, `VERIFY_SSL=false` and `ACCESS_POLICY_ID` are set.*
 
-**8.2 — Run the report**
+#### 8.2 — Run the report
 
 ```bash
 cd ~/secure-firewall-automation-starter
@@ -727,7 +732,7 @@ compliance checks, and writes a CSV report.
 ![compliance_report.py output](images/lab2/python-40.png)
 *Figure 39 — `Compliance report written to …/outputs/reports/compliance_report.csv`.*
 
-**8.3 — Open the report**
+#### 8.3 — Open the report
 
 ```bash
 column -s, -t < outputs/reports/compliance_report.csv

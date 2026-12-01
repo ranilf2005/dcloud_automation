@@ -1,0 +1,19 @@
+{#- Back / Next buttons shown at the top and bottom of every content page. -#}
+{%- if page and (page.previous_page or page.next_page) -%}
+<nav class="page-pager page-pager--{{ pager_position }}" aria-label="Page navigation">
+  {%- if page.previous_page %}
+  <a class="page-pager__link page-pager__link--prev" href="{{ page.previous_page.url | url }}" rel="prev">
+    <span class="page-pager__dir">&larr; Back</span>
+    <span class="page-pager__title">{{ page.previous_page.title }}</span>
+  </a>
+  {%- else %}
+  <span class="page-pager__spacer"></span>
+  {%- endif %}
+  {%- if page.next_page %}
+  <a class="page-pager__link page-pager__link--next" href="{{ page.next_page.url | url }}" rel="next">
+    <span class="page-pager__dir">Next &rarr;</span>
+    <span class="page-pager__title">{{ page.next_page.title }}</span>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif -%}

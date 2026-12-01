@@ -16,12 +16,17 @@ description: A fully illustrated, numbered walkthrough — start the lab, build 
 the pipeline files, watch the pipeline **fail on purpose**, and then fix it
 **stage by stage** until every stage passes.
 
+<div class="creds" markdown>
+
 | Credential | Value |
 |------------|-------|
 | code-server | `https://198.18.1.18:8080` · password `C1sco12345` |
 | GitLab | `http://198.18.1.18:8929` · `root` / `C1sco12345` |
 | Cisco CML | `https://198.18.1.2` · `admin` / `C1sco12345` |
 | Routers (`csr1000v-0`, `iosv-1`, `iosv-0`) | `admin` / `C1sco12345` |
+
+</div>
+
 
 ---
 

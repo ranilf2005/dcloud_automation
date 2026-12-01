@@ -242,3 +242,379 @@
 .md-typeset .tabbed-labels > label:hover {
     background: var(--pastel-blue);
 }
+
+
+/* --------------------------------------------------------------------------
+   Terminal-style command blocks (```bash) with coloured commands
+   -------------------------------------------------------------------------- */
+.md-typeset .language-bash.highlight {
+    --md-code-bg-color: #0f1d30;
+    --md-code-fg-color: #e6edf3;
+    --md-code-hl-comment-color: #8fa3bf;
+    --md-code-hl-string-color: #ffd580;
+    --md-code-hl-variable-color: #ff9ecb;
+    --md-code-hl-constant-color: #7ee7c7;
+    --md-code-hl-keyword-color: #9ecbff;
+    --md-code-hl-operator-color: #c9b3ff;
+    --md-code-hl-name-color: #e6edf3;
+    --md-code-hl-number-color: #ffb380;
+    --md-code-hl-punctuation-color: #c9d1d9;
+    --md-code-hl-special-color: #ff9ecb;
+    --md-code-hl-generic-color: #e6edf3;
+    margin: 1em 0 1.2em;
+    border: 1px solid #27405f;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 29, 48, .18);
+}
+
+.md-typeset .language-bash.highlight::before {
+    content: "Terminal  ·  copy with the icon on the right";
+    display: block;
+    padding: .4em 1em .4em 3.6em;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    color: #a9b8cc;
+    background: #182a42 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 12'%3E%3Ccircle cx='6' cy='6' r='5' fill='%23ff6b6b'/%3E%3Ccircle cx='22' cy='6' r='5' fill='%23ffd93d'/%3E%3Ccircle cx='38' cy='6' r='5' fill='%236bcb77'/%3E%3C/svg%3E") no-repeat 1em center / 2.2em .6em;
+    border-bottom: 1px solid #27405f;
+}
+
+.md-typeset .language-bash.highlight pre {
+    margin: 0;
+}
+
+.md-typeset .language-bash.highlight .cmd,
+.md-typeset .language-bash.highlight .nb {
+    color: #7ee7c7;
+    font-weight: 700;
+}
+
+.md-typeset .language-bash.highlight .md-clipboard,
+.md-typeset .language-bash.highlight .md-code__button {
+    color: #8fa3bf;
+}
+
+/* Copy button turns into a green tick after copying (older .md-clipboard and newer .md-code__button). */
+.md-typeset .md-clipboard.is-copied,
+.md-typeset .md-code__button.is-copied {
+    --md-clipboard-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg>');
+    --md-code-copy-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg>');
+    color: #3fbf7a !important;
+}
+
+/* --------------------------------------------------------------------------
+   "Successfully copied" toast (replaces Material's plain dialog)
+   -------------------------------------------------------------------------- */
+.md-dialog {
+    display: none !important;
+}
+
+.copy-toast {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    max-width: 90vw;
+    padding: .7em 1.1em;
+    border: 1px solid #7cc99a;
+    border-radius: 10px;
+    background: #e3f7ea;
+    color: #14532d;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+    font-size: .72rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+}
+
+.copy-toast--visible {
+    opacity: 1;
+    transform: none;
+}
+
+.copy-toast__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: #2e9e5b;
+}
+
+.copy-toast__icon svg {
+    width: 1em;
+    height: 1em;
+    fill: #fff;
+}
+
+.copy-toast--error {
+    border-color: #ee9aac;
+    background: #fde8ec;
+    color: #7f1d2d;
+}
+
+.copy-toast--error .copy-toast__icon {
+    background: #d9485f;
+}
+
+/* --------------------------------------------------------------------------
+   Copy icons next to usernames, passwords and URLs (<div class="creds">)
+   -------------------------------------------------------------------------- */
+.md-typeset .inline-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55em;
+    height: 1.55em;
+    margin: 0 .2em 0 .25em;
+    padding: 0;
+    border: 1px solid var(--pastel-blue-bd);
+    border-radius: 6px;
+    background: var(--pastel-blue);
+    color: var(--md-default-fg-color--light);
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.md-typeset .inline-copy:hover {
+    background: var(--pastel-purple);
+    border-color: var(--pastel-purple-bd);
+}
+
+.md-typeset .inline-copy span {
+    display: inline-flex;
+}
+
+.md-typeset .inline-copy svg {
+    width: .95em;
+    height: .95em;
+    fill: currentColor;
+}
+
+.md-typeset .inline-copy .inline-copy__done,
+.md-typeset .inline-copy.is-copied .inline-copy__copy {
+    display: none;
+}
+
+.md-typeset .inline-copy.is-copied .inline-copy__done {
+    display: inline-flex;
+}
+
+.md-typeset .inline-copy.is-copied {
+    background: var(--pastel-green);
+    border-color: var(--pastel-green-bd);
+    color: #2e9e5b;
+}
+
+/* --------------------------------------------------------------------------
+   Clear visual separation between sections, steps and sub-steps
+   -------------------------------------------------------------------------- */
+.md-typeset h2 {
+    margin: 2.4em 0 1em;
+    padding: .45em .8em;
+    border-left: 5px solid var(--pastel-blue-bd);
+    border-radius: 10px;
+    background: var(--pastel-blue);
+    font-weight: 600;
+}
+
+.md-typeset h3 {
+    margin-top: 2em;
+    padding-bottom: .3em;
+    border-bottom: 2px solid var(--pastel-teal-bd);
+}
+
+.md-typeset h4 {
+    margin-top: 1.8em;
+    padding: .35em .75em;
+    border-left: 4px solid var(--pastel-teal-bd);
+    border-radius: 8px;
+    background: var(--pastel-teal);
+}
+
+.md-typeset hr {
+    height: 3px;
+    margin: 2.6em 0;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--pastel-blue-bd), var(--pastel-purple-bd), var(--pastel-green-bd));
+    opacity: .55;
+}
+
+/* --------------------------------------------------------------------------
+   Back / Next buttons (top and bottom of every page)
+   -------------------------------------------------------------------------- */
+.md-typeset .page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 0 0 1.4em;
+}
+
+.md-typeset .page-pager--bottom {
+    margin: 2.6em 0 .4em;
+    padding-top: 1.2em;
+    border-top: 2px dashed var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .page-pager__link {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 48%;
+    padding: .5em 1em;
+    border: 1px solid var(--pastel-blue-bd);
+    border-radius: 10px;
+    background: var(--pastel-blue);
+    color: var(--md-default-fg-color);
+    text-decoration: none;
+    word-break: normal;
+    overflow-wrap: normal;
+    transition: background .15s, transform .15s;
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .page-pager__title {
+        display: none;
+    }
+
+    .md-typeset .page-pager__dir {
+        white-space: nowrap;
+    }
+}
+
+.md-typeset .page-pager__link:hover {
+    border-color: var(--pastel-purple-bd);
+    background: var(--pastel-purple);
+    color: var(--md-default-fg-color);
+    transform: translateY(-1px);
+}
+
+.md-typeset .page-pager__link--next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.md-typeset .page-pager__dir {
+    color: var(--md-typeset-a-color);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.md-typeset .page-pager__title {
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Collapsible page topics in the left menu
+   -------------------------------------------------------------------------- */
+.md-nav--secondary .toc-item--parent {
+    position: relative;
+}
+
+.md-nav--secondary .toc-item--parent > .md-nav__link {
+    padding-right: 1.7em;
+}
+
+.md-nav--secondary .toc-toggle {
+    position: absolute;
+    top: .5em;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4em;
+    height: 1.4em;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--md-default-fg-color--light);
+    cursor: pointer;
+}
+
+.md-nav--secondary .toc-toggle:hover {
+    background: var(--md-default-fg-color--lightest);
+}
+
+.md-nav--secondary .toc-toggle::before {
+    content: "";
+    width: .42em;
+    height: .42em;
+    margin-top: -.2em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .15s;
+}
+
+.md-nav--secondary .toc-item--collapsed > .toc-toggle::before {
+    margin-top: 0;
+    margin-right: .1em;
+    transform: rotate(-45deg);
+}
+
+.md-nav--secondary .toc-item--collapsed > nav.md-nav {
+    display: none;
+}
+
+.md-nav--secondary .toc-bulk {
+    display: flex;
+    gap: .4em;
+    margin: .5em 0 .3em .6em;
+}
+
+.md-nav--secondary .toc-bulk button {
+    padding: .15em .65em;
+    border: 1px solid var(--pastel-blue-bd);
+    border-radius: 999px;
+    background: var(--pastel-blue);
+    color: var(--md-default-fg-color);
+    font-size: .58rem;
+    cursor: pointer;
+}
+
+.md-nav--secondary .toc-bulk button:hover {
+    background: var(--pastel-purple);
+}
+
+/* --------------------------------------------------------------------------
+   Show / hide the left menu (desktop)
+   -------------------------------------------------------------------------- */
+.md-header__button.sidebar-toggle {
+    display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+    .md-header__button.sidebar-toggle {
+        display: inline-block;
+    }
+
+    html.sidebar-hidden .md-sidebar--primary {
+        display: none;
+    }
+}
+
+@media print {
+    .page-pager,
+    .toc-toggle,
+    .toc-bulk,
+    .inline-copy,
+    .copy-toast,
+    .sidebar-toggle {
+        display: none !important;
+    }
+}

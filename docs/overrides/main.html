@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 
+{# Apply the saved "menu hidden" choice before first paint to avoid a flash #}
+{% block extrahead %}
+  <script>
+    try { if (localStorage.getItem("lab-guide-sidebar-hidden") === "1") document.documentElement.classList.add("sidebar-hidden") } catch (e) {}
+  </script>
+{% endblock %}
+
+{# Back / Next buttons above and below the page content #}
+{% block content %}
+  {% with pager_position = "top" %}{% include "partials/pager.html" %}{% endwith %}
+  {{ super() }}
+  {% with pager_position = "bottom" %}{% include "partials/pager.html" %}{% endwith %}
+{% endblock %}
+
 {# This footer override adds a line in the footer with the document build date #}
 {# To enable this feature, set in mkdocs.yml: extra: footer_revision_datetime: true #}
 {# The build date is in UTC timezone. #}

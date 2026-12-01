@@ -11,7 +11,6 @@ theme:
     - navigation.indexes
     - navigation.instant
     - navigation.top
-    - navigation.footer
     - search.suggest
     - content.code.copy
     - content.code.annotate
@@ -40,6 +39,8 @@ extra:
   footer_revision_datetime: true # Change to true to add to the footer the datetime for last update.
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/extra.js
 plugins:
   - search
   - awesome-nav
@@ -79,11 +80,15 @@ markdown_extensions:
   - footnotes
   - meta
   - tables
+  - toc:
+      toc_depth: 3
   - pymdownx.details
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
-  - pymdownx.highlight
+  - pymdownx.highlight:
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.mark
