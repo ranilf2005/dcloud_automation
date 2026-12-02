@@ -1,0 +1,3623 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Firewall FMC-FTD Automation — CTF Missions</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--fg:#1d2433;--muted:#5d6b82;--line:#e3e8f0;--blue:#e3f0ff;--blueb:#8ab8f0;--green:#e3f7ea;--greenb:#7cc99a;--purple:#efe8fb;--purpleb:#b49be6;--yellow:#fff7dc;--yellowb:#e9c766;--pink:#fde8ec;--pinkb:#ee9aac;--code:#f1f4f9;--accent:#2f6fde}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#1a202b;--fg:#e6ebf3;--muted:#9aa7bd;--line:#2c3545;--blue:#1d2b40;--green:#1b3226;--purple:#2b2440;--yellow:#3a3320;--pink:#3c2129;--code:#232b39;--accent:#7fb0ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 20px;background:#011129;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+header h1{font-size:17px;margin:0;flex:1;font-weight:600}
+header button,header input{border:1px solid #3a4f73;background:#16294a;color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+header input{cursor:text;width:220px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:24px;max-width:1500px;margin:0 auto;padding:20px}
+nav{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a:hover{background:var(--blue)}nav a.m{font-weight:700;margin-top:10px;background:var(--purple)}nav a.f{padding-left:18px;color:var(--muted)}
+main{min-width:0}
+main>h1{margin:28px 0 14px;padding:12px 16px;background:var(--purple);border-left:6px solid var(--purpleb);border-radius:12px;font-size:22px}
+main>h1:first-child{background:var(--blue);border-color:var(--blueb)}
+h2{margin:22px 0 10px;font-size:18px;border-bottom:2px solid var(--line);padding-bottom:4px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--yellow);border-left:5px solid var(--yellowb);border-radius:10px}
+blockquote p{margin:4px 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:5px}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--blue)}tr:last-child td{border-bottom:0}
+a{color:var(--accent)}
+details.flag{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--greenb);border-radius:12px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+details.flag>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:600}
+details.flag>summary::-webkit-details-marker{display:none}
+details.flag>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
+details.flag[open]>summary::before{transform:rotate(90deg)}
+summary .t{flex:1}summary .chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue);border:1px solid var(--blueb);white-space:nowrap}
+summary .chip.p{background:var(--green);border-color:var(--greenb)}
+details.flag .inner{padding:0 16px 14px}
+details.flag.done{border-left-color:var(--blueb);opacity:.75}
+table.fields td:first-child{width:250px;font-weight:600;background:var(--code)}
+table.fields td.v{position:relative;padding-right:84px}
+.cbtn{position:absolute;top:6px;right:8px;border:1px solid var(--blueb);background:var(--blue);color:var(--fg);border-radius:7px;font-size:12px;padding:3px 9px;cursor:pointer}
+.cbtn:hover,.opt button:hover,.bar button:hover{background:var(--purple);border-color:var(--purpleb)}
+td.v code{cursor:copy}td.v code:hover{outline:1px dashed var(--blueb)}
+.answer{background:var(--green)!important}
+.opts{list-style:none;margin:6px 0 0;padding:0}
+.opt{display:flex;gap:8px;align-items:center;padding:5px 8px;margin:4px 0;border:1px solid var(--line);border-radius:8px}
+.opt.ok{background:var(--green);border-color:var(--greenb);font-weight:600}
+.opt span{flex:1}.opt button,.bar button{border:1px solid var(--blueb);background:var(--blue);color:var(--fg);border-radius:7px;font-size:12px;padding:2px 8px;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.bar label{font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto}
+.toast{position:fixed;right:20px;bottom:20px;z-index:9;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#e3f7ea;color:#14532d;border:1px solid #7cc99a;border-radius:10px;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:70vw}
+.toast.on{opacity:1;transform:none}.toast b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#2e9e5b;color:#fff;align-items:center;justify-content:center}
+.hide{display:none!important}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}table.fields td:first-child{width:130px}}
+@media print{header,nav,.cbtn,.bar,.opt button{display:none!important}.layout{display:block}details.flag{break-inside:avoid}}
+</style></head><body>
+<header><h1>🚩 Secure Firewall FMC-FTD Automation — CTF Missions <small style="opacity:.7;font-weight:400">· instructor only</small></h1>
+<input id="q" type="search" placeholder="Filter flags…"><button id="ea">Expand all</button><button id="ca">Collapse all</button></header>
+<div class="layout"><nav id="nav"></nav><main id="main"><h1 id="secure-firewall-fmc-ftd-automation-ctf-missions">Secure Firewall FMC-FTD Automation — CTF Missions</h1>
+<p>Three Capture-the-Flag missions for <strong>Lab 2 · Secure Firewall Automation</strong>, one per lab part:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mission</th>
+<th>Lab guide section</th>
+<th>Flags</th>
+<th>Total points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Operation Inventory — Python &amp; FMC REST API</td>
+<td><a href="https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/">Part 1 · Python &amp; REST API</a></td>
+<td>16 + feedback</td>
+<td>320</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Operation Blueprint — Terraform</td>
+<td><a href="https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/">Part 2 · Terraform</a></td>
+<td>15 + feedback</td>
+<td>310</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Operation Playbook — Ansible</td>
+<td><a href="https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/">Part 3 · Ansible</a></td>
+<td>16 + feedback</td>
+<td>360</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Confidential — instructor only.</strong> This file contains every expected answer.
+It lives in <code>fmc_ftd_automation_word/</code>, which is git-ignored, so it is never
+published to the lab guide site. Do not copy it into <code>docs/</code>.</p>
+</blockquote>
+<h2 id="how-to-use-this-file">How to use this file</h2>
+<p>Each flag block lists the CTF platform fields <strong>in the same order as the platform form</strong>, so you
+can copy them field by field.</p>
+<p><strong>Flag types used</strong> (from the platform list): Static Flag · Regex Flag · Choice Flag – Single
+Selection · Choice Flag – Multiple Selections · Feedback Collection Flag.</p>
+<p><strong>Difficulty and points scheme</strong> (the platform rates 1 star = very easy, 5 stars = very difficult):</p>
+<table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>What it means</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★☆☆☆☆ (1)</td>
+<td>Very easy — the answer is printed directly in a command output or the guide step being performed</td>
+<td>10</td>
+</tr>
+<tr>
+<td>★★☆☆☆ (2)</td>
+<td>Easy — run a command or open a file/report and read one value</td>
+<td>20</td>
+</tr>
+<tr>
+<td>★★★☆☆ (3)</td>
+<td>Medium — combine two steps, compare outputs, or understand <em>why</em> something happened</td>
+<td>30</td>
+</tr>
+<tr>
+<td>★★★★☆ (4)</td>
+<td>Hard — needs careful reading of a detail that is easy to miss (warning text, a full string, a fix)</td>
+<td>40</td>
+</tr>
+<tr>
+<td>★★★★★ (5)</td>
+<td>Very hard — not used in these missions</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choice flags:</strong> the correct options are marked ✅. Enter the options in the platform in the
+order shown (or shuffle them, if the platform supports it).</p>
+<p><strong>Regex flags:</strong> patterns are anchored (<code>^…$</code>). Where the flag is not case-sensitive, enable the
+platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the platform supports inline flags.</p>
+<hr />
+<h1 id="mission-1-operation-inventory-automate-secure-firewall-with-python-the-fmc-rest-api">Mission 1 — Operation Inventory: Automate Secure Firewall with Python &amp; the FMC REST API</h1>
+<h2 id="mission-details">Mission details</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mission Name</strong></td>
+<td>Operation Inventory — Secure Firewall Automation with Python &amp; the FMC REST API</td>
+</tr>
+<tr>
+<td><strong>Mission Description</strong></td>
+<td>You have joined the network security team as the automation engineer. The firewall team still builds every object and rule by hand in the Cisco Secure Firewall Management Center (FMC) GUI, and nobody is sure what is really configured. Your mission: use a Python starter kit that talks to the FMC REST API to <strong>discover</strong> the current inventory, <strong>validate and create</strong> network objects, services and access rules from CSV files, <strong>deploy</strong> the policy to the FTD firewall, and finally <strong>audit</strong> the configuration with a read-only compliance report. Every answer you need is in your terminal output, the generated reports, or the FMC GUI.</td>
+</tr>
+<tr>
+<td><strong>Overall Mission Difficulty Rating</strong></td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td><strong>Mission Key Takeaways</strong></td>
+<td>• How automation authenticates to FMC and why every API call is scoped to a <strong>domain UUID</strong><br>• Reading FMC inventory (domains, devices, policies, objects, zones) into JSON reports<br>• <strong>Validate before you change</strong>: rejecting bad input before it reaches the firewall<br>• <strong>Idempotency</strong>: re-running a script creates nothing twice (CREATED → SKIP)<br>• Building access rules from CSV that reference existing zones, objects and services<br>• Why changes are not live until they are <strong>deployed</strong> from FMC to FTD<br>• Read-only <strong>compliance and audit</strong> reporting (naming, duplicates, logging, comments)</td>
+</tr>
+<tr>
+<td><strong>Estimated Time to Complete</strong></td>
+<td>60–75 minutes</td>
+</tr>
+<tr>
+<td><strong>How to Connect to the Lab Environment</strong></td>
+<td>1. Open the dCloud session link provided by your instructor: <code>&lt;dCloud session link&gt;</code>.<br>2. In the dCloud topology, click <strong>ubuntu2604 (Code Server &amp; GitLab)</strong> ▸ <strong>Remote Access</strong> ▸ <strong>VM Console</strong>, and sign in as <code>cisco</code> / <code>C1sco12345</code>.<br>3. In the Ubuntu browser, open <strong>code-server</strong> at <code>https://198.18.1.18:8080</code> (password <code>C1sco12345</code>) and the <strong>FMC GUI</strong> at <code>https://198.18.1.10</code> (<code>admin</code> / <code>Cisco@123</code>).<br>4. In a code-server terminal, run: <code>cd ~/secure-firewall-automation-starter &amp;&amp; source fw/bin/activate &amp;&amp; export PYTHONPATH=$PWD/python</code><br>5. Follow the lab guide: https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/</td>
+</tr>
+<tr>
+<td><strong>Internal Notes for Tracking</strong></td>
+<td>Lab 2 · Part 1 (use cases 1, 2, 3, 4, deploy and 6). FMC 7.6 <code>fmcv764</code> at 198.18.1.10. Flags 1–4 come from UC 1, 5–9 from UC 2/3, 10–14 from UC 4 and deploy, 15–16 from UC 6. Flag 11 needs the starter <code>inputs/rules.csv</code> with zone <code>server</code> on row 2. If the CSV is fixed in a future image, retire that flag. The domain UUID (flag 2) is the FMC built-in <strong>Global</strong> domain UUID, which is identical on every FMC.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flags">Flags</h2>
+<h3 id="flag-11-the-domain">Flag 1.1 — The domain</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Know Your Domain</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — the value is shown in the first report you open</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run the USE CASE 1 inventory export (<code>python3 python/inventory/get_inventory.py</code>) and open <code>outputs/reports/domains.json</code>. What is the <strong>name</strong> of the FMC domain?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One word, e.g. <code>Example</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Almost every FMC REST API call is scoped to a domain. A standalone FMC has one domain, called Global.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-3-use-case-1-inventory-and-visibility</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>Global</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>python3 -m json.tool outputs/reports/domains.json | less</code>, then read the <code>name</code> field.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-12-domain-uuid">Flag 1.2 — Domain UUID</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>The Key to Every API Call</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — copy one value from a report</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Every FMC API path contains <code>/domain/{domainUUID}/</code>. What is the <strong>UUID</strong> of the Global domain? You also need it in <code>python/.env</code> as <code>FMC_DOMAIN_UUID</code>.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>36-character UUID, e.g. <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The domain UUID is required in the URL of almost every FMC configuration API call.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-3-use-case-1-inventory-and-visibility</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*e276abec-e0f2-11e3-8169-6d9ed49b625f\s*$</code> (value: <code>e276abec-e0f2-11e3-8169-6d9ed49b625f</code>)</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the <code>uuid</code> field in <code>outputs/reports/domains.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>This is the built-in Global domain UUID, which is the same on every FMC.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-13-inventory-reports">Flag 1.3 — Inventory reports</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Count the Evidence</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — list a folder and count</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>After the inventory export, how many <strong>JSON report files</strong> are in <code>outputs/reports</code>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>A number, e.g. <code>3</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The inventory script exports domains, devices, access policies, host objects, network objects and security zones, one JSON file each.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#verify-use-case-1</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(6|six)\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>ls -l outputs/reports/*.json</code>. Run this <strong>before</strong> UC 2, because later use cases add CSV files to the folder.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Files: access_policies, devices, domains, host_objects, network_objects, security_zones (.json).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-14-proof-of-login">Flag 1.4 — Proof of login</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Who Let You In?</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — read the script output</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which log line from <code>get_inventory.py</code> proves that the script <strong>successfully logged in</strong> to FMC and received an API token?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The shared <code>common/fmc_client.py</code> logs in once, keeps the token, and reuses it for every request.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-3-use-case-1-inventory-and-visibility</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. <code>InsecureRequestWarning: Unverified HTTPS request is being made</code><br>B. ✅ <code>INFO common.fmc_client Authenticated to FMC</code><br>C. <code>INFO __main__ Inventory export complete</code><br>D. <code>IMPORT OK</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>The line from the <code>common.fmc_client</code> logger confirms authentication. "Inventory export complete" confirms that the files were written.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-15-the-yellow-warning">Flag 1.5 — The yellow warning</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Not an Error, Just a Warning</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — understand why a message appears</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The scripts repeatedly print <code>InsecureRequestWarning: Unverified HTTPS request…</code>. What causes it?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Disabling certificate verification is acceptable in a lab with self-signed certificates. In production, install a trusted certificate and set <code>VERIFY_SSL=true</code>.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-3-use-case-1-inventory-and-visibility</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. The FMC password is wrong<br>B. ✅ <code>VERIFY_SSL=false</code> in <code>python/.env</code>, so the self-signed FMC certificate is not verified<br>C. The script uses HTTP instead of HTTPS<br>D. The Python virtual environment is not activated</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Open <code>python/.env</code> and look at <code>VERIFY_SSL</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-16-finding-the-shared-code">Flag 1.6 — Finding the shared code</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Teach Python Where to Look</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — one setup command</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The scripts fail with <code>ModuleNotFoundError: No module named 'common'</code> unless you <code>export</code> one environment variable from the project root. What is the <strong>name</strong> of that environment variable?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>The variable name only, in capitals</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td><code>PYTHONPATH</code> adds folders to Python's import search path, so <code>import common.fmc_client</code> works from any script.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>PYTHONPATH</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>export PYTHONPATH=$PWD/python</code>, then <code>python3 -c "import common.fmc_client; print('IMPORT OK')"</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-17-first-object-run">Flag 1.7 — First object run</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Born on FMC</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — read a result file</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>create_objects.py inputs/objects.csv</code> for the first time and open <code>outputs/reports/objects_result.csv</code>. What <strong>status</strong> is shown for each new object?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One word, in capitals</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Every write script produces a result report, so you have an audit trail of what changed.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-4-use-case-2-validate-and-create-network-objects</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>CREATED</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>column -s, -t &lt; outputs/reports/objects_result.csv</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-18-idempotency">Flag 1.8 — Idempotency</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Run It Again, Sam</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — re-run a script and compare</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>create_objects.py inputs/objects.csv</code> a <strong>second</strong> time. Which status word now appears in the result file for objects that already exist?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One word, in capitals</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Idempotent automation checks before it creates, so re-running it never creates duplicates.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#verify-use-case-2</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>SKIP</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Re-run the create script, then <code>column -s, -t &lt; outputs/reports/objects_result.csv</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>The detail column says "already exists".</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-19-the-database-host">Flag 1.9 — The database host</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Where Does the Data Live?</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the input CSV or check FMC</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>What <strong>IP address</strong> does the host object <code>DB1_HOST</code> represent?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>IPv4 address, e.g. <code>192.0.2.1</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The CSV file is the source of truth; the script turns each row into an FMC host or network object.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-4-use-case-2-validate-and-create-network-objects</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>10.10.30.10</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat inputs/objects.csv</code>, or FMC ▸ Objects ▸ Object Management ▸ Network, filter <code>DB1</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Other objects: APP1_HOST 10.10.10.10, APP1_NET 10.10.20.0/24, DNS1 192.168.1.53.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-110-database-service">Flag 1.10 — Database service</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Speak the Database's Language</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read a result file</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>After USE CASE 3, which <strong>port number</strong> does the service object <code>MYSQL_TCP</code> use?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>A port number, e.g. <code>8080</code> (<code>TCP/8080</code> is also accepted)</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Service (protocol-port) objects let rules refer to a named service instead of a raw port.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-5-use-case-3-validate-and-create-services</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(tcp\s*/\s*)?3306\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>column -s, -t &lt; outputs/reports/services_result.csv</code>, or FMC ▸ Objects ▸ Port.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Other services: DNS_UDP UDP/53, HTTPS_TCP TCP/443.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-111-the-broken-rule">Flag 1.11 — The broken rule</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Zone Not Found</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — read an error and work out the cause</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The first run of <code>validate_rules.py inputs/rules.csv</code> fails with <code>Validation FAILED — Row 2: unknown zone …</code>. What is the <strong>name of the unknown zone</strong> that FMC does not have?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One word, lower case</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The rule validator checks the CSV <strong>against the live FMC</strong>, so references to zones, objects and services that do not exist are caught before any rule is created.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-6-use-case-4-validate-and-create-access-rules</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>server</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the validation error. Fix it by using a zone from <code>security_zones.json</code> (<code>inside</code> or <code>outside</code>).</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Depends on the starter <code>rules.csv</code>. See the mission tracking note.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-112-where-rules-go">Flag 1.12 — Where rules go</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Point at the Policy</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — find a setting in <code>.env</code></td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td><code>create_rules.py</code> adds rules to one access control policy. What is the <strong>name of the variable</strong> in <code>python/.env</code> that holds that policy's ID?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Variable name, in capitals with underscores</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Rules belong to a policy. Its ID comes from the inventory report <code>access_policies.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#update-pythonenv-with-the-values-you-found</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>ACCESS_POLICY_ID</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat python/.env</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-113-rules-created">Flag 1.13 — Rules created</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Name the New Rules</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Multiple Selections</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — check a result file or the FMC policy</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which access rules did <code>create_rules.py</code> add to <code>access_policy_1</code>? Select <strong>all</strong> that apply.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select all correct answers</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Rules are built from the CSV and reference the objects and services created earlier.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#verify-use-case-4</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. ✅ <code>ALLOW_APP1_DB</code><br>B. <code>ALLOW_WEB_HTTPS</code><br>C. ✅ <code>ALLOW_DNS</code><br>D. <code>DENY_ANY_ANY</code><br>E. <code>ALLOW_MYSQL_ALL</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>column -s, -t &lt; outputs/reports/rules_result.csv</code>, or FMC ▸ Policies ▸ Access Control ▸ <code>access_policy_1</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-114-make-it-real">Flag 1.14 — Make it real</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Nothing Happens Until You…</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — understand the FMC/FTD relationship</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The new rules are visible in FMC, but the FTD firewall still behaves as before. What must you do in FMC?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>FMC stores the configuration; the FTD only enforces what has been <strong>deployed</strong>. The starter scripts intentionally do not deploy automatically.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-7-deploy-the-policy-to-the-firewall</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. Reboot the FTD<br>B. Re-run <code>get_inventory.py</code><br>C. ✅ Click <strong>Deploy</strong>, select the FTD device, and deploy the configuration<br>D. Nothing: changes apply instantly</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>FMC ▸ Deploy ▸ select the FTD ▸ Deploy, and wait for SUCCESS.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-115-compliance-checks">Flag 1.15 — Compliance checks</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>The Auditor's Checklist</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Multiple Selections</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — run a report and interpret it</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>python3 python/reports/compliance_report.py</code> and open <code>outputs/reports/compliance_report.csv</code>. Which <strong>finding types</strong> can this report produce? Select <strong>all</strong> that apply.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select all correct answers</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Automation can audit as well as configure. Compliance logic is only as good as the rules you code.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-8-use-case-6-compliance-and-audit-reporting</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. ✅ <code>NAMING</code><br>B. ✅ <code>DUPLICATE_VALUE</code><br>C. <code>EXPIRED_CERTIFICATE</code><br>D. ✅ <code>RULE_LOGGING</code><br>E. ✅ <code>RULE_COMMENT</code><br>F. <code>UNUSED_INTERFACE</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>column -s, -t &lt; outputs/reports/compliance_report.csv</code> and look at the first column.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>The report is read-only; it changes nothing on FMC.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-116-spot-the-typo">Flag 1.16 — Spot the typo</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>The Misspelled Gateway</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★★☆ (4)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Hard — a detail that is easy to miss in a long report</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The compliance report flags a <code>NAMING</code> issue for a host object whose name is also <strong>misspelled</strong> (it should say "gateway"). Enter that object's exact name.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Exact object name, e.g. <code>name_198.51.100.1</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Naming policies catch inconsistent and mistyped names that make policies hard to search and read.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/#step-8-use-case-6-compliance-and-audit-reporting</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>gatway_198.18.1.1</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>grep -i gatway outputs/reports/compliance_report.csv</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Pre-existing object in the dCloud FMC image.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-117-feedback">Flag 1.17 — Feedback</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Mission 1 Feedback</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Feedback Collection Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Free points for sharing your view</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>0 (or 10 if you want to reward feedback)</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>What did you find most useful in automating FMC with Python? What would you improve in this mission?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-python/</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Any text</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Not included in the 320-point total.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="mission-2-operation-blueprint-fmc-objects-as-code-with-terraform">Mission 2 — Operation Blueprint: FMC Objects as Code with Terraform</h1>
+<h2 id="mission-details_1">Mission details</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mission Name</strong></td>
+<td>Operation Blueprint — Managing Cisco Secure Firewall Objects as Code with Terraform</td>
+</tr>
+<tr>
+<td><strong>Mission Description</strong></td>
+<td>A new web application is going live, and the firewall team needs its FMC objects ready: a web server host, the application subnet, an HTTP port and a group of web servers. This time you will not click or script each step. You will <strong>describe the end state in Terraform code</strong> and let Terraform work out the rest. You will plan and apply the change, update an object in place, catch someone's manual change (<strong>drift</strong>), scale out with a loop, and clean everything up with one command.</td>
+</tr>
+<tr>
+<td><strong>Overall Mission Difficulty Rating</strong></td>
+<td><strong>Easy</strong></td>
+</tr>
+<tr>
+<td><strong>Mission Key Takeaways</strong></td>
+<td>• The Terraform workflow: <code>init</code> → <code>validate</code> → <code>plan</code> → <code>apply</code> → <code>destroy</code><br>• Reading a plan: <code>+</code> create, <code>~</code> update in place, <code>-</code> delete<br>• Terraform's <strong>dependency graph</strong> orders object creation (and deletion) automatically<br>• The <strong>state file</strong> records what Terraform manages; <strong>drift</strong> is detected on every plan<br>• Scaling with <strong>data, not code</strong> using <code>for_each</code><br>• Keeping secrets out of Git (<code>terraform.tfvars</code>, state)</td>
+</tr>
+<tr>
+<td><strong>Estimated Time to Complete</strong></td>
+<td>45 minutes</td>
+</tr>
+<tr>
+<td><strong>How to Connect to the Lab Environment</strong></td>
+<td>1. Open the dCloud session link provided by your instructor: <code>&lt;dCloud session link&gt;</code>.<br>2. In the dCloud topology, click <strong>ubuntu2604 (Code Server &amp; GitLab)</strong> ▸ <strong>Remote Access</strong> ▸ <strong>VM Console</strong>, and sign in as <code>cisco</code> / <code>C1sco12345</code>.<br>3. Open <strong>code-server</strong> at <code>https://198.18.1.18:8080</code> (password <code>C1sco12345</code>) and the <strong>FMC GUI</strong> at <code>https://198.18.1.10</code> (<code>admin</code> / <code>Cisco@123</code>).<br>4. In a code-server terminal, run: <code>cd ~/secure-firewall-automation-starter/terraform</code><br>5. Follow the lab guide: https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/</td>
+</tr>
+<tr>
+<td><strong>Internal Notes for Tracking</strong></td>
+<td>Lab 2 · Part 2, Steps 1–8. Provider <code>ciscodevnet/fmc</code> v2.8.0 is pinned in <code>.terraform.lock.hcl</code> and pre-downloaded, so <code>terraform init</code> works offline. Object names depend on each student's <code>name_prefix</code> (the guide uses <code>TF_LAB</code>), so the flags ask for values and counts, not names. Flag 2.13 assumes both extra web servers from Step 7 were applied before destroy (4 + 2 = 6).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flags_1">Flags</h2>
+<h3 id="flag-21-the-provider">Flag 2.1 — The provider</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Who Speaks to FMC?</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — shown in <code>terraform init</code> output</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Terraform talks to FMC through a provider. What is the provider's <strong>source address</strong> (namespace/name)?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td><code>namespace/name</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Providers are plugins that translate Terraform resources into API calls; the FMC provider is published by Cisco DevNet.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://registry.terraform.io/providers/CiscoDevNet/fmc/latest/docs</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>CiscoDevNet/fmc</code> (also accept <code>registry.terraform.io/ciscodevnet/fmc</code>; as a Regex Flag: <code>^\s*(registry\.terraform\.io/)?ciscodevnet/fmc\s*$</code>)</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>terraform init</code> prints "Installing ciscodevnet/fmc …", or read <code>versions.tf</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-22-pinned-version">Flag 2.2 — Pinned version</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Locked and Loaded</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read <code>init</code> output or the lock file</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which <strong>exact version</strong> of the FMC provider does this lab use?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Version number, e.g. <code>1.2.3</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td><code>.terraform.lock.hcl</code> pins the provider version, so every run and every teammate uses the same one.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-2-initialize-and-validate</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*v?2\.8\.0\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>terraform init</code> ("Using previously-installed ciscodevnet/fmc v2.8.0"), or <code>cat .terraform.lock.hcl</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-23-the-forgotten-password">Flag 2.3 — The forgotten password</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Placeholder Pain</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read a warning in the guide or reproduce the error</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>If you leave <code>fmc_password = "changeme"</code> in <code>terraform.tfvars</code>, <code>terraform plan</code> fails with "authentication failed". What <strong>HTTP status code</strong> is reported?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>3-digit number</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>HTTP 401 Unauthorized means the credentials were rejected. Plan contacts FMC, so bad credentials show up there.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-1-prepare-your-variables</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>401</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>See the danger note in Step 1, or run <code>terraform plan</code> with the placeholder password.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-24-getting-started">Flag 2.4 — Getting started</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>First Command</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — workflow knowledge</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which command prepares the working folder and downloads the FMC provider plugin?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td><code>init</code> must run before any other Terraform command in a new folder.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://developer.hashicorp.com/terraform/cli/commands/init</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. <code>terraform validate</code><br>B. ✅ <code>terraform init</code><br>C. <code>terraform plan</code><br>D. <code>terraform apply</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Step 2 of the lab.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-25-first-plan">Flag 2.5 — First plan</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Read the Plan</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — read the plan summary line</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Your first <code>terraform plan</code> ends with <code>Plan: X to add, 0 to change, 0 to destroy.</code> What is <strong>X</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>A number</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Plan previews every change without touching FMC.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-3-preview-the-changes</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(4|four)\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>terraform plan</code>, then read the last line.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>host, network, port, network group.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-26-dependency-order">Flag 2.6 — Dependency order</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Last One In</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — understand why Terraform orders resources</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>During <code>terraform apply</code>, which object is created <strong>last</strong>, and why?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Terraform builds a dependency graph from references, such as <code>fmc_host.web01.id</code>, and creates independent objects in parallel.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-4-create-the-objects</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. The HTTP port, because ports are always created last<br>B. ✅ The network group <code>&lt;PREFIX&gt;_WEB_SERVERS</code>, because it references the web server host's ID<br>C. The application subnet, because it is the largest object<br>D. The objects are created in random order</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Watch the "Creating…/Creation complete" order in the apply output.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-27-web-server-address">Flag 2.7 — Web server address</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Home of WEB01</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — read <code>main.tf</code> or FMC</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>What <strong>IP address</strong> does the host <code>&lt;PREFIX&gt;_WEB01</code> use?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>IPv4 address</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Resources declare the desired value; Terraform makes FMC match it.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#what-you-will-build</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>10.50.10.11</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>grep -A3 'fmc_host" "web01' main.tf</code>, or FMC ▸ Objects ▸ Network.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-28-in-place-update-symbol">Flag 2.8 — In-place update symbol</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>The Symbol of Change</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the plan output</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Change the HTTP port from <code>80</code> to <code>8080</code> and run <code>terraform apply</code>. Which <strong>single symbol</strong> does the plan show in front of the resource that will be <strong>updated in place</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One character</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td><code>+</code> create, <code>~</code> update in place, <code>-</code> delete, <code>-/+</code> replace. An in-place update keeps the FMC object ID.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-5-update-an-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>~</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Look at the plan line <code>~ port = "80" -&gt; "8080"</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-29-update-count">Flag 2.9 — Update count</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Just One Change</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the plan summary</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>For the port change, the plan summary reads <code>Plan: 0 to add, X to change, 0 to destroy.</code> What is <strong>X</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>A number</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Terraform changes only what differs; nothing else is touched.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-5-update-an-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(1|one)\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the plan summary. Remember to change the port back to 80 afterwards.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-210-drift-detected">Flag 2.10 — Drift detected</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Someone Touched the GUI</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — follow the drift step</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>In the drift step you edit <code>&lt;PREFIX&gt;_WEB01</code> by hand in the FMC GUI, then <code>terraform plan</code> wants to change it back. Which <strong>attribute</strong> did you change?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One lower-case word (the Terraform attribute name)</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Every <code>plan</code> refreshes the real values from FMC, so manual changes ("drift") are always visible.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-6-detect-drift</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>description</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the <code>~</code> line in the drift plan.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-211-source-of-truth">Flag 2.11 — Source of truth</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>The Code Always Wins</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★★☆ (4)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Hard — an exact string must be copied carefully</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>When you fix the drift with <code>terraform apply</code>, Terraform restores <code>&lt;PREFIX&gt;_WEB01</code>'s description to the value in <code>main.tf</code>. Enter that <strong>exact description text</strong>.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>The full description, without quotes</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>With IaC the code is the source of truth; applying it reverts unapproved manual changes.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-6-detect-drift</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>Web server 01 - managed by Terraform</code> (as a Regex Flag: <code>^\s*web server 01 - managed by terraform\s*$</code>)</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>The right-hand value of the <code>~ description</code> line in the plan, or <code>main.tf</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>The dash is a normal hyphen.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-212-loops-in-iac">Flag 2.12 — Loops in IaC</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Many From One</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read <code>main.tf</code></td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which Terraform <strong>meta-argument</strong> creates one host per entry of the <code>web_servers</code> map?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Keyword, lower case with underscore</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Scale with data, not code: add a map entry to get another object.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://developer.hashicorp.com/terraform/language/meta-arguments/for_each</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>for_each</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Look at <code>resource "fmc_host" "web_servers"</code> in <code>main.tf</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-213-scale-out">Flag 2.13 — Scale out</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Welcome WEB03</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the apply outputs</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>After you uncomment <code>web_servers</code> in <code>terraform.tfvars</code> and apply, what <strong>IP address</strong> does <code>&lt;PREFIX&gt;_WEB03</code> get?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>IPv4 address</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Values in <code>terraform.tfvars</code> feed variables; outputs show what was built.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-7-add-more-servers-with-for_each</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>10.50.10.13</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>terraform output extra_web_servers</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>WEB02 = 10.50.10.12.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-214-clean-up">Flag 2.14 — Clean up</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Leave No Trace</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — needs all previous steps completed</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>After completing every step, run <code>terraform destroy</code>. How many resources does <code>Destroy complete! Resources: X destroyed.</code> report?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>A number</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Terraform deletes exactly what is in its state, in reverse dependency order (group first), and nothing else.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#step-8-clean-up</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(6|six)\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>4 original objects + 2 extra web servers.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Students who skipped Step 7 get 4. Consider accepting <code>^(4|6)$</code> if needed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-215-keep-secrets-out-of-git">Flag 2.15 — Keep secrets out of Git</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Never Commit These</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Multiple Selections</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — understand what each file contains</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which files in the <code>terraform/</code> folder must <strong>never</strong> be committed to Git, because they can contain the FMC password? Select <strong>all</strong> that apply.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select all correct answers</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td><code>terraform.tfvars</code> holds your credentials, and the state file stores resource attributes, including sensitive values. The project's <code>.gitignore</code> excludes both.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/#the-terraform-project-files</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. <code>main.tf</code><br>B. ✅ <code>terraform.tfvars</code><br>C. <code>terraform.tfvars.example</code><br>D. ✅ <code>terraform.tfstate</code><br>E. <code>versions.tf</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat .gitignore</code> in the <code>terraform/</code> folder.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-216-feedback">Flag 2.16 — Feedback</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Mission 2 Feedback</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Feedback Collection Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Free points for sharing your view</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>0 (or 10 if you want to reward feedback)</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>How does Terraform compare with the Python scripts for managing FMC objects? What would you improve in this mission?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-terraform/</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Any text</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Not included in the 310-point total.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="mission-3-operation-playbook-automate-fmc-with-ansible">Mission 3 — Operation Playbook: Automate FMC with Ansible</h1>
+<h2 id="mission-details_2">Mission details</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mission Name</strong></td>
+<td>Operation Playbook — Automating Cisco Secure Firewall Management Center with Ansible</td>
+</tr>
+<tr>
+<td><strong>Mission Description</strong></td>
+<td>Your network team already uses Ansible, and now they want the firewall in the same workflow. Your mission: use the <strong><code>cisco.fmcansible</code></strong> collection to run Ansible playbooks against the FMC REST API. Start safely with <strong>read-only</strong> playbooks (domains, network objects, security zones), configure the variables the playbooks need, and finish with your first <strong>write</strong>: creating a network object, then proving it exists in the FMC GUI and through the Python inventory.</td>
+</tr>
+<tr>
+<td><strong>Overall Mission Difficulty Rating</strong></td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td><strong>Mission Key Takeaways</strong></td>
+<td>• How Ansible automates an API-driven platform from <code>localhost</code> (no SSH to the firewall)<br>• Collections and the generic <code>fmc_configuration</code> module that calls FMC operations by name<br>• Inventory and <code>group_vars</code> for connection settings, including the domain UUID<br>• <strong>Read first, write last</strong>: a safe order for automating production devices<br>• Reading playbook output: <code>ok</code> vs <code>changed</code>, the play recap, warnings vs errors<br>• Verifying one change through several tools (Ansible, FMC GUI, Python inventory)</td>
+</tr>
+<tr>
+<td><strong>Estimated Time to Complete</strong></td>
+<td>40 minutes</td>
+</tr>
+<tr>
+<td><strong>How to Connect to the Lab Environment</strong></td>
+<td>1. Open the dCloud session link provided by your instructor: <code>&lt;dCloud session link&gt;</code>.<br>2. In the dCloud topology, click <strong>ubuntu2604 (Code Server &amp; GitLab)</strong> ▸ <strong>Remote Access</strong> ▸ <strong>VM Console</strong>, and sign in as <code>cisco</code> / <code>C1sco12345</code>.<br>3. Open <strong>code-server</strong> at <code>https://198.18.1.18:8080</code> (password <code>C1sco12345</code>) and the <strong>FMC GUI</strong> at <code>https://198.18.1.10</code> (<code>admin</code> / <code>Cisco@123</code>).<br>4. In a code-server terminal, run: <code>cd ~/secure-firewall-automation-starter &amp;&amp; source fw/bin/activate</code><br>5. Follow the lab guide: https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/</td>
+</tr>
+<tr>
+<td><strong>Internal Notes for Tracking</strong></td>
+<td>Lab 2 · Part 3 (USE CASE 7A–7D). Ansible and <code>cisco.fmcansible</code> are pre-installed in the <code>fw</code> venv. Students must edit <code>ansible/group_vars/all.yml</code> (replacing the template values) and add <code>domain_uuid</code>. Flag 3.9 relies on the original <code>create_network_objects.yml</code> sample; flags 3.10/3.11 use the guide's suggested test object <code>ANSIBLE_TEST_NET_02</code>. If students choose another subnet, accept it manually, or turn 3.10 into a regex for any valid CIDR.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flags_2">Flags</h2>
+<h3 id="flag-31-the-collection">Flag 3.1 — The collection</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Bring the Right Toolbox</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — one install command</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which Ansible <strong>collection</strong> provides the modules for Cisco Secure Firewall Management Center?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td><code>namespace.collection</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Collections package vendor modules; install them with <code>ansible-galaxy collection install</code>.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://galaxy.ansible.com/ui/repo/published/cisco/fmcansible/</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>cisco.fmcansible</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>ansible-galaxy collection list | grep -i fmc</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-32-the-module">Flag 3.2 — The module</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>One Module to Call Them All</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read a playbook</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Every task in the playbooks uses the same generic module, which can call any FMC REST operation by name. What is its <strong>fully qualified name</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td><code>namespace.collection.module</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>One generic module plus an <code>operation:</code> name gives access to the whole FMC API from Ansible.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-11-use-case-7d-create-one-test-network-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(cisco\.fmcansible\.)?fmc_configuration\s*$</code> (full name: <code>cisco.fmcansible.fmc_configuration</code>)</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat ansible/playbooks/get_domain.yml</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-33-where-ansible-runs">Flag 3.3 — Where Ansible runs</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>No SSH Required</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the inventory</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>In <code>ansible/inventory.yml</code>, what is the value of <code>ansible_connection</code> for <code>localhost</code>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One lower-case word</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Ansible runs the tasks on your own workstation; the module talks to FMC over HTTPS, so FMC does not need to be in the inventory.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-5-verify-the-inventory-file</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>local</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat ansible/inventory.yml</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-34-ping">Flag 3.4 — Ping</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Ping…</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — run one command</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>ansible all -i ansible/inventory.yml -m ping</code>. What value does the <code>"ping"</code> key return?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>One lower-case word</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The <code>ping</code> module tests Ansible itself (not ICMP and not FMC).</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-7-first-test-ansible-ping</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>pong</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the JSON after <code>localhost | SUCCESS =&gt;</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-35-variables-file">Flag 3.5 — Variables file</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Variables for Everyone</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — find the file you edited</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which file (path from the <code>ansible/</code> folder) holds <code>fmc_hostname</code>, <code>fmc_username</code>, <code>fmc_password</code> and <code>fmc_verify_ssl</code> for <strong>all</strong> hosts?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Relative path, e.g. <code>folder/file.yml</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Ansible automatically loads <code>group_vars/&lt;group&gt;.yml</code> for every host in that group; <code>all</code> contains every host.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-6-verify-the-variables-file</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(\./)?(ansible/)?group_vars/all\.ya?ml\s*$</code> (value: <code>group_vars/all.yml</code>)</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>find ansible -maxdepth 3 -type f | sort</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-36-template-values">Flag 3.6 — Template values</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Replace the Placeholders</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Multiple Selections</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — compare a template with the lab values</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td><code>group_vars/all.yml</code> starts with template values. Which of these <strong>placeholder values</strong> must you replace before the playbooks can work? Select <strong>all</strong> that apply.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select all correct answers</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Templates ship with safe placeholders; real credentials are added locally and never committed.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-6-verify-the-variables-file</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. ✅ <code>fmc.example.local</code><br>B. ✅ <code>apiuser</code><br>C. ✅ <code>changeme</code><br>D. <code>localhost</code><br>E. <code>198.18.1.10</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat ansible/group_vars/all.yml</code> before you edit it.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Lab values: <code>https://198.18.1.10</code>, <code>admin</code>, <code>Cisco@123</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-37-the-missing-variable">Flag 3.7 — The missing variable</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Scope It to the Domain</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — one value to add after the first playbook</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>After running <code>get_domain.yml</code>, you add one <strong>new variable</strong> to <code>group_vars/all.yml</code> so that the other playbooks can build their API paths. What is the variable's <strong>name</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Variable name, lower case with underscore</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>The playbooks pass this value as <code>path_params: domainUUID</code>. Without it you get <code>'domain_uuid' is undefined</code>.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-8-use-case-7a-get-domains</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>domain_uuid</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Step 8, or read <code>path_params</code> in any playbook.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-38-play-name">Flag 3.8 — Play name</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>What's Playing?</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — read the output header carefully</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>ansible-playbook -i ansible/inventory.yml ansible/playbooks/get_domain.yml</code>. What is the <strong>play name</strong> shown inside <code>PLAY [ … ]</code>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>The text inside the brackets</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Clear play and task names make playbook output easy to follow and troubleshoot.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-8-use-case-7a-get-domains</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>Get FMC domains</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>First line of the playbook output.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-39-security-zones">Flag 3.9 — Security zones</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Inside and Out</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Multiple Selections</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — run a read-only playbook</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Run <code>get_security_zones.yml</code>. Which security zones are configured on FMC? Select <strong>all</strong> that apply.</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select all correct answers</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Read-only playbooks are a safe way to confirm connectivity and data before making changes.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-10-use-case-7c-get-security-zones</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. ✅ <code>inside</code><br>B. <code>dmz</code><br>C. ✅ <code>outside</code><br>D. <code>server</code><br>E. <code>management</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Look at the <code>name</code> fields in the output, or <code>outputs/reports/security_zones.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td><code>server</code> is a deliberate distractor (it appears in Mission 1's failing rules.csv).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-310-the-api-operation">Flag 3.10 — The API operation</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Call It by Name</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — read the write playbook</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>In <code>create_network_objects.yml</code>, what is the value of <code>operation:</code>, the FMC API operation used to create network objects in bulk?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Exact operation name (camelCase)</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>FMC API operations have names; with <code>query_params: bulk: true</code>, one call creates a whole list of objects.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-11-use-case-7d-create-one-test-network-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>createMultipleNetworkObject</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>grep operation ansible/playbooks/create_network_objects.yml</code></td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-311-the-sample-object">Flag 3.11 — The sample object</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Before You Edit</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — read the playbook before changing it</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Before you edit it, <code>create_network_objects.yml</code> contains a sample network object. What is that sample object's <strong>name</strong>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Object name, in capitals</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Always read a write playbook before you run it.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-11-use-case-7d-create-one-test-network-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>APP2_NET</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td><code>cat ansible/playbooks/create_network_objects.yml</code> (before editing).</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Sample value: 10.20.20.0/24.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-312-your-new-object">Flag 3.12 — Your new object</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Written by Ansible</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★☆☆☆ (2)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Easy — check FMC or the playbook output</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The guide asks you to create <code>ANSIBLE_TEST_NET_02</code>. Which <strong>subnet</strong> does FMC return as its <code>value</code>?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>CIDR, e.g. <code>192.0.2.0/24</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>FMC returns the created object, including its new ID, in the API response.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-12-verify-the-ansible-object-creation</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>10.99.98.0/24</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the <code>Show result</code> task output, or FMC ▸ Objects ▸ Network, filter <code>ANSIBLE</code>.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>See the mission tracking note if students use their own subnet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-313-ok-vs-changed">Flag 3.13 — ok vs changed</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Green or Yellow?</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Very easy — compare two outputs</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The read-only playbooks report <code>ok</code>, but the create task reports <code>changed</code>. What does <code>changed</code> mean?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Ansible tells you whether a task modified the target; the play recap counts <code>ok</code>, <code>changed</code> and <code>failed</code> tasks.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-11-use-case-7d-create-one-test-network-object</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. The task failed but was ignored<br>B. ✅ The task modified something on the target (here, it created a new object on FMC)<br>C. The playbook file was edited<br>D. The FMC password changed</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Compare the recap of <code>get_domain.yml</code> with the recap of <code>create_network_objects.yml</code> (<code>changed=1</code>).</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-314-run-it-twice">Flag 3.14 — Run it twice</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Not So Idempotent</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Choice Flag – Single Selection</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★☆☆ (3)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Medium — predict behaviour and compare with Python</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>You run <code>create_network_objects.yml</code> a <strong>second time</strong> without changing the object name. What happens?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Select one</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Unlike the Python scripts in Mission 1, which check first and report SKIP, this simple playbook posts blindly, so FMC rejects the duplicate name. Idempotency must be designed in.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-12-verify-the-ansible-object-creation</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Options:<br>A. It reports <code>ok</code> and skips the object<br>B. It creates a second object with the same name<br>C. ✅ The task fails with a duplicate-object error from FMC<br>D. It deletes and recreates the object</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Re-run the playbook and read the error. Change the name (e.g. <code>ANSIBLE_TEST_NET_03</code>) to run it again.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-315-deprecation-warning">Flag 3.15 — Deprecation warning</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Read the Pink Text</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Regex Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★★☆ (4)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Hard — a detail inside a warning most people skip</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The FMC playbooks print a pink <code>[DEPRECATION WARNING]</code> about <code>ansible.module_utils.six</code>. From which <strong>ansible-core version</strong> will that feature be removed?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Version number, e.g. <code>2.99</code></td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Warnings are not errors (the task still shows <code>ok</code>), but they tell you what will break after a future upgrade.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-8-use-case-7a-get-domains</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Regex: <code>^\s*(ansible-core\s*)?v?2\.24\s*$</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Read the full deprecation warning in the <code>get_network_objects.yml</code> output.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>The text depends on the installed ansible-core/collection versions. Re-check if the image is updated.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-316-silence-the-interpreter-warning">Flag 3.16 — Silence the interpreter warning</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Tell Ansible Which Python</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Static Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★★★★☆ (4)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Hard — know the fix, not just the symptom</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>The ping test may print a harmless warning about Python interpreter discovery. Which <strong>inventory variable</strong> do you set on <code>localhost</code> to tell Ansible exactly which Python to use, so the warning disappears?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Variable name, lower case with underscores</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>Pinning the interpreter (for example to <code>{{ ansible_playbook_python }}</code>) makes runs predictable if another Python is installed later.</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/#step-7-first-test-ansible-ping</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td><code>ansible_python_interpreter</code></td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>Expand the warning note in Step 7 of the guide.</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-317-feedback">Flag 3.17 — Feedback</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flag Name</strong></td>
+<td>Mission 3 Feedback</td>
+</tr>
+<tr>
+<td><strong>Flag Type</strong></td>
+<td>Feedback Collection Flag</td>
+</tr>
+<tr>
+<td><strong>Difficulty level</strong></td>
+<td>★☆☆☆☆ (1)</td>
+</tr>
+<tr>
+<td><strong>What it Means?</strong></td>
+<td>Free points for sharing your view</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>0 (or 10 if you want to reward feedback)</td>
+</tr>
+<tr>
+<td><strong>Flag/Task Description</strong></td>
+<td>Which tool would you choose for FMC automation in your organisation (Python, Terraform or Ansible), and why? What would you improve in this mission?</td>
+</tr>
+<tr>
+<td><strong>Flag Format Information</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>What did I Learn here</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Where can I Learn more about it</strong></td>
+<td>https://cl-ltr.ciscolabs.com/9329fcc3f4/lab2-ansible/</td>
+</tr>
+<tr>
+<td><strong>Answer is Case-sensitive?</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Expected Flag (Answer)</strong></td>
+<td>Any text</td>
+</tr>
+<tr>
+<td><strong>Short note on How to Solve this Flag?</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Internal Notes</strong></td>
+<td>Not included in the 360-point total.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="answer-key-quick-reference">Answer key — quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Mission 1 (Python)</th>
+<th>Answer</th>
+<th>Mission 2 (Terraform)</th>
+<th>Answer</th>
+<th>Mission 3 (Ansible)</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><code>Global</code></td>
+<td>2.1</td>
+<td><code>CiscoDevNet/fmc</code></td>
+<td>3.1</td>
+<td><code>cisco.fmcansible</code></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><code>e276abec-e0f2-11e3-8169-6d9ed49b625f</code></td>
+<td>2.2</td>
+<td><code>2.8.0</code></td>
+<td>3.2</td>
+<td><code>cisco.fmcansible.fmc_configuration</code></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><code>6</code></td>
+<td>2.3</td>
+<td><code>401</code></td>
+<td>3.3</td>
+<td><code>local</code></td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>B — <code>Authenticated to FMC</code></td>
+<td>2.4</td>
+<td>B — <code>terraform init</code></td>
+<td>3.4</td>
+<td><code>pong</code></td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>B — <code>VERIFY_SSL=false</code></td>
+<td>2.5</td>
+<td><code>4</code></td>
+<td>3.5</td>
+<td><code>group_vars/all.yml</code></td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><code>PYTHONPATH</code></td>
+<td>2.6</td>
+<td>B — network group</td>
+<td>3.6</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td><code>CREATED</code></td>
+<td>2.7</td>
+<td><code>10.50.10.11</code></td>
+<td>3.7</td>
+<td><code>domain_uuid</code></td>
+</tr>
+<tr>
+<td>1.8</td>
+<td><code>SKIP</code></td>
+<td>2.8</td>
+<td><code>~</code></td>
+<td>3.8</td>
+<td><code>Get FMC domains</code></td>
+</tr>
+<tr>
+<td>1.9</td>
+<td><code>10.10.30.10</code></td>
+<td>2.9</td>
+<td><code>1</code></td>
+<td>3.9</td>
+<td>A, C — <code>inside</code>, <code>outside</code></td>
+</tr>
+<tr>
+<td>1.10</td>
+<td><code>3306</code></td>
+<td>2.10</td>
+<td><code>description</code></td>
+<td>3.10</td>
+<td><code>createMultipleNetworkObject</code></td>
+</tr>
+<tr>
+<td>1.11</td>
+<td><code>server</code></td>
+<td>2.11</td>
+<td><code>Web server 01 - managed by Terraform</code></td>
+<td>3.11</td>
+<td><code>APP2_NET</code></td>
+</tr>
+<tr>
+<td>1.12</td>
+<td><code>ACCESS_POLICY_ID</code></td>
+<td>2.12</td>
+<td><code>for_each</code></td>
+<td>3.12</td>
+<td><code>10.99.98.0/24</code></td>
+</tr>
+<tr>
+<td>1.13</td>
+<td>A, C — <code>ALLOW_APP1_DB</code>, <code>ALLOW_DNS</code></td>
+<td>2.13</td>
+<td><code>10.50.10.13</code></td>
+<td>3.13</td>
+<td>B</td>
+</tr>
+<tr>
+<td>1.14</td>
+<td>C — Deploy</td>
+<td>2.14</td>
+<td><code>6</code></td>
+<td>3.14</td>
+<td>C — duplicate error</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>A, B, D, E</td>
+<td>2.15</td>
+<td>B, D</td>
+<td>3.15</td>
+<td><code>2.24</code></td>
+</tr>
+<tr>
+<td>1.16</td>
+<td><code>gatway_198.18.1.1</code></td>
+<td>—</td>
+<td>—</td>
+<td>3.16</td>
+<td><code>ansible_python_interpreter</code></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>320</strong></td>
+<td><strong>Total</strong></td>
+<td><strong>310</strong></td>
+<td><strong>Total</strong></td>
+<td><strong>360</strong></td>
+</tr>
+</tbody>
+</table></main></div>
+<div class="toast" id="toast"><b>✓</b><span></span></div>
+<script>
+(function(){
+var main=document.getElementById('main'),nav=document.getElementById('nav'),toast=document.getElementById('toast'),tt;
+function show(m){toast.querySelector('span').textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
+function copy(text,label){text=text.replace(/\u00a0/g,' ').trim();
+ var done=function(){show('Copied'+(label?' '+label:'')+': '+(text.length>70?text.slice(0,70)+'…':text))};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
+function cellText(td){var c=td.cloneNode(true);c.querySelectorAll('.cbtn,.opt button').forEach(function(b){b.remove()});c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});
+ c.querySelectorAll('li.opt').forEach(function(li){li.append('\n')});return c.textContent.replace(/[ \t]+\n/g,'\n').trim()}
+// Turn "Field | Value" tables into copyable field tables.
+main.querySelectorAll('table').forEach(function(t){var h=t.querySelectorAll('th');if(h.length!==2||h[0].textContent.trim()!=='Field')return;
+ t.classList.add('fields');t.querySelector('thead').remove();
+ t.querySelectorAll('tbody tr').forEach(function(tr){var k=tr.cells[0],v=tr.cells[1];v.classList.add('v');var key=k.textContent.trim();
+  if(/^Expected Flag/.test(key)){v.classList.add('answer');
+   if(/^Options:/.test(v.textContent.trim())){var parts=v.innerHTML.split(/<br\s*\/?>/i).slice(1),ul=document.createElement('ul');ul.className='opts';
+    parts.forEach(function(p){var li=document.createElement('li');li.className='opt';li.innerHTML='<span>'+p.trim()+'</span>';
+     var ok=li.textContent.indexOf('\u2705')>=0;if(ok)li.classList.add('ok');
+     var clean=li.textContent.replace(/^\s*[A-Z]\.\s*/,'').replace('\u2705','').trim();
+     var b=document.createElement('button');b.textContent='Copy';b.onclick=function(){copy(clean,'option')};li.append(b);ul.append(li)});
+    v.innerHTML='<b>Options</b> (✅ = correct; copy each option into the platform):';v.append(ul)}}
+  var b=document.createElement('button');b.className='cbtn';b.textContent='Copy';b.title='Copy '+key;b.onclick=function(){copy(cellText(v),key)};v.append(b)});
+});
+main.addEventListener('click',function(e){var c=e.target.closest('td.v code');if(c)copy(c.textContent,'')});
+// Wrap each "### Flag" heading and its table into a collapsible card.
+var flags=[];
+main.querySelectorAll('h3').forEach(function(h){var t=h.nextElementSibling;if(!t||t.tagName!=='TABLE')return;
+ var d=document.createElement('details');d.className='flag';d.id=h.id;var get=function(k){var r=[].find.call(t.rows,function(r){return r.cells[0].textContent.trim()===k});return r?r.cells[1]:null};
+ var typ=get('Flag Type'),pts=get('Points'),dif=get('Difficulty level');
+ var s=document.createElement('summary');s.innerHTML='<span class="t"></span>';s.querySelector('.t').textContent=h.textContent;
+ [[dif,''],[typ,''],[pts,'p']].forEach(function(x){if(!x[0])return;var c=document.createElement('span');c.className='chip '+x[1];c.textContent=cellText(x[0]).split('\n')[0].replace(/ \(or.*$/,'')+(x[1]?' pts':'');s.append(c)});
+ var inner=document.createElement('div');inner.className='inner';
+ var bar=document.createElement('div');bar.className='bar';
+ bar.innerHTML='<button data-a="all">Copy all fields</button><button data-a="ans">Copy answer</button><label><input type="checkbox"> Created on the platform</label>';
+ bar.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;
+  if(a==='ans'){var ac=get('Expected Flag (Answer)'),ok=ac.querySelectorAll('.opt.ok');copy(ok.length?[].map.call(ok,function(li){return li.textContent.replace(/Copy\s*$/,'').replace(/^\s*[A-Z]\.\s*/,'').replace('\u2705','').trim()}).join('\n'):cellText(ac),'answer')}
+  else copy([].map.call(t.rows,function(r){return r.cells[0].textContent.trim()+': '+cellText(r.cells[1])}).join('\n\n'),'all fields')});
+ var cb=bar.querySelector('input'),key='ctf-done-'+h.id;cb.checked=localStorage.getItem(key)==='1';d.classList.toggle('done',cb.checked);
+ cb.onchange=function(){localStorage.setItem(key,cb.checked?'1':'0');d.classList.toggle('done',cb.checked)};
+ h.replaceWith(d);d.append(s,inner);inner.append(bar,t);flags.push(d)});
+// Mission detail tables (Mission Name etc.) are copyable too: already handled above.
+// Sidebar navigation.
+main.querySelectorAll('h1, details.flag').forEach(function(el){if(!el.id)return;var a=document.createElement('a');a.href='#'+el.id;
+ if(el.tagName==='H1'){a.className='m';a.textContent=el.textContent.replace(/^Mission (\d) — /,'M$1 · ')}else{a.className='f';a.textContent=el.querySelector('.t').textContent;a.onclick=function(){el.open=true}}nav.append(a)});
+document.getElementById('ea').onclick=function(){flags.forEach(function(d){d.open=true})};
+document.getElementById('ca').onclick=function(){flags.forEach(function(d){d.open=false})};
+document.getElementById('q').oninput=function(){var q=this.value.toLowerCase();flags.forEach(function(d){d.classList.toggle('hide',q&&d.textContent.toLowerCase().indexOf(q)<0)})};
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true}
+})();
+</script></body></html>
