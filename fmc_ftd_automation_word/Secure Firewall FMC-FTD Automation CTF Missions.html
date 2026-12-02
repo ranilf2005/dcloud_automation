@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secure Firewall FMC-FTD Automation — CTF Missions</title>
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--fg:#1d2433;--muted:#5d6b82;--line:#e3e8f0;--blue:#e3f0ff;--blueb:#8ab8f0;--green:#e3f7ea;--greenb:#7cc99a;--purple:#efe8fb;--purpleb:#b49be6;--yellow:#fff7dc;--yellowb:#e9c766;--pink:#fde8ec;--pinkb:#ee9aac;--code:#f1f4f9;--accent:#2f6fde}
-@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#1a202b;--fg:#e6ebf3;--muted:#9aa7bd;--line:#2c3545;--blue:#1d2b40;--green:#1b3226;--purple:#2b2440;--yellow:#3a3320;--pink:#3c2129;--code:#232b39;--accent:#7fb0ff}}
+:root{--bg:#f6f8fb;--card:#fff;--fg:#1d2433;--muted:#5d6b82;--line:#e3e8f0;--blue:#e3f0ff;--blueb:#8ab8f0;--green:#e3f7ea;--greenb:#7cc99a;--purple:#efe8fb;--purpleb:#b49be6;--yellow:#fff7dc;--yellowb:#e9c766;--amber:#fff1df;--amberb:#f2b07c;--amberk:#ffe3c2;--hl:#fff27a;--hlb:#e0b400;--code:#f1f4f9;--accent:#2f6fde}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#1a202b;--fg:#e6ebf3;--muted:#9aa7bd;--line:#2c3545;--blue:#1d2b40;--green:#1b3226;--purple:#2b2440;--yellow:#3a3320;--amber:#3a2a1a;--amberk:#4a3420;--hl:#5c4d00;--code:#232b39;--accent:#7fb0ff}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
 header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 20px;background:#011129;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -32,20 +32,34 @@ details.flag>summary::-webkit-details-marker{display:none}
 details.flag>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
 details.flag[open]>summary::before{transform:rotate(90deg)}
 summary .t{flex:1}summary .chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue);border:1px solid var(--blueb);white-space:nowrap}
-summary .chip.p{background:var(--green);border-color:var(--greenb)}
+summary .chip.p{background:var(--green);border-color:var(--greenb)}summary .chip.ty{background:var(--purple);border-color:var(--purpleb)}summary .chip.h{background:var(--amber);border-color:var(--amberb)}
 details.flag .inner{padding:0 16px 14px}
 details.flag.done{border-left-color:var(--blueb);opacity:.75}
+.ftype{display:inline-flex;gap:8px;align-items:center;margin:2px 0 4px;padding:4px 12px;background:var(--purple);border:1px solid var(--purpleb);border-radius:999px;font-size:13px}
 table.fields td:first-child{width:250px;font-weight:600;background:var(--code)}
 table.fields td.v{position:relative;padding-right:84px}
+table.fields tr td{transition:background .25s,box-shadow .25s}
 .cbtn{position:absolute;top:6px;right:8px;border:1px solid var(--blueb);background:var(--blue);color:var(--fg);border-radius:7px;font-size:12px;padding:3px 9px;cursor:pointer}
 .cbtn:hover,.opt button:hover,.bar button:hover{background:var(--purple);border-color:var(--purpleb)}
 td.v code{cursor:copy}td.v code:hover{outline:1px dashed var(--blueb)}
-.answer{background:var(--green)!important}
+tr.answer td{background:var(--green)}tr.answer td:first-child{background:var(--green)}
+table.fields tr.hint-sep td{background:var(--amberb);color:#3b2107;font-weight:700;padding:6px 12px;letter-spacing:.02em}
+tr.hint td{background:var(--amber)}tr.hint td:first-child{background:var(--amberk);border-left:4px solid var(--amberb)}
+tr.hint .cbtn{border-color:var(--amberb);background:var(--amberk)}
+.hcount{display:block;margin-top:4px;font-size:11px;color:var(--muted)}.hcount.over{color:#c62828;font-weight:700}
+/* Copied highlighting: the last copied field is bright, earlier ones keep a tick. */
+tr.was-copied td:first-child::after{content:" \2713";color:#2e9e5b;font-weight:800}
+tr.last-copied td{background:var(--hl)!important;box-shadow:inset 0 2px 0 var(--hlb),inset 0 -2px 0 var(--hlb)}
+tr.last-copied td:first-child{box-shadow:inset 4px 0 0 var(--hlb),inset 0 2px 0 var(--hlb),inset 0 -2px 0 var(--hlb)}
+tr.last-copied .cbtn{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
 .opts{list-style:none;margin:6px 0 0;padding:0}
-.opt{display:flex;gap:8px;align-items:center;padding:5px 8px;margin:4px 0;border:1px solid var(--line);border-radius:8px}
+.opt{display:flex;gap:8px;align-items:center;padding:5px 8px;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .opt.ok{background:var(--green);border-color:var(--greenb);font-weight:600}
+.opt.last-copied{background:var(--hl);border-color:var(--hlb);box-shadow:0 0 0 2px var(--hlb)}
+.opt.was-copied span::after{content:" \2713";color:#2e9e5b;font-weight:800}
 .opt span{flex:1}.opt button,.bar button{border:1px solid var(--blueb);background:var(--blue);color:var(--fg);border-radius:7px;font-size:12px;padding:2px 8px;cursor:pointer}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.bar button.hb{border-color:var(--amberb);background:var(--amberk)}
 .bar label{font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto}
 .toast{position:fixed;right:20px;bottom:20px;z-index:9;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#e3f7ea;color:#14532d;border:1px solid #7cc99a;border-radius:10px;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:70vw}
 .toast.on{opacity:1;transform:none}.toast b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#2e9e5b;color:#fff;align-items:center;justify-content:center}
@@ -54,7 +68,7 @@ td.v code{cursor:copy}td.v code:hover{outline:1px dashed var(--blueb)}
 @media print{header,nav,.cbtn,.bar,.opt button{display:none!important}.layout{display:block}details.flag{break-inside:avoid}}
 </style></head><body>
 <header><h1>🚩 Secure Firewall FMC-FTD Automation — CTF Missions <small style="opacity:.7;font-weight:400">· instructor only</small></h1>
-<input id="q" type="search" placeholder="Filter flags…"><button id="ea">Expand all</button><button id="ca">Collapse all</button></header>
+<input id="q" type="search" placeholder="Filter flags…"><button id="ea">Expand all</button><button id="ca">Collapse all</button><button id="cl" title="Clear copied highlights">Clear highlights</button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"><h1 id="secure-firewall-fmc-ftd-automation-ctf-missions">Secure Firewall FMC-FTD Automation — CTF Missions</h1>
 <p>Three Capture-the-Flag missions for <strong>Lab 2 · Secure Firewall Automation</strong>, one per lab part:</p>
 <table>
@@ -138,6 +152,42 @@ Selection · Choice Flag – Multiple Selections · Feedback Collection Flag.</p
 </tr>
 </tbody>
 </table>
+<p><strong>Flag Type</strong> is shown on its own line above each flag table — pick it from the platform's
+drop-down list.</p>
+<p><strong>Hints</strong> (platform <em>Create Hint</em> form): each flag has a <strong>Hint Text</strong> (1–1024 characters,
+Markdown supported), a <strong>Hint Cost</strong> deducted from the flag's points when a participant
+unlocks it, and <strong>Hint Authors</strong>. Hints point the participant to the right command, file or
+screen without giving the answer away. Hint cost scheme:</p>
+<table>
+<thead>
+<tr>
+<th>Flag points</th>
+<th>Hint cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>30</td>
+<td>7</td>
+</tr>
+<tr>
+<td>40</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0 (feedback)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Choice flags:</strong> the correct options are marked ✅. Enter the options in the platform in the
 order shown (or shuffle them, if the platform supports it).</p>
 <p><strong>Regex flags:</strong> patterns are anchored (<code>^…$</code>). Where the flag is not case-sensitive, enable the
@@ -185,6 +235,7 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 </table>
 <h2 id="flags">Flags</h2>
 <h3 id="flag-11-the-domain">Flag 1.1 — The domain</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -198,16 +249,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Know Your Domain</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — the value is shown in the first report you open</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -245,9 +288,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run the inventory export from the project root, then pretty-print <code>outputs/reports/domains.json</code> with <code>python3 -m json.tool</code>. Look at the <code>name</code> field. A standalone FMC has only one domain.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-12-domain-uuid">Flag 1.2 — Domain UUID</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -261,16 +317,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>The Key to Every API Call</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — copy one value from a report</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -308,9 +356,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>This is the built-in Global domain UUID, which is the same on every FMC.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>The value sits next to the domain name in <code>outputs/reports/domains.json</code>, in the <code>uuid</code> field. It is 36 characters long with four dashes. Copy it exactly.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-13-inventory-reports">Flag 1.3 — Inventory reports</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -324,16 +385,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Count the Evidence</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — list a folder and count</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -371,9 +424,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Files: access_policies, devices, domains, host_objects, network_objects, security_zones (.json).</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>ls -l outputs/reports/*.json</code> straight after USE CASE 1, before you create any objects. Expect one file for each thing the inventory exports: domains, devices, access policies, host objects, network objects and security zones.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-14-proof-of-login">Flag 1.4 — Proof of login</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -387,16 +453,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Who Let You In?</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — read the script output</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -434,9 +492,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Two lines look like success. One comes from the shared FMC client (<code>common.fmc_client</code>) as soon as the API token is received. The other is printed at the very end, when the report files are written.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-15-the-yellow-warning">Flag 1.5 — The yellow warning</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -450,16 +521,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Not an Error, Just a Warning</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — understand why a message appears</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -497,9 +560,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>The warning is about the certificate, not the password. Open <code>python/.env</code> and look at the setting that controls SSL certificate verification.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-16-finding-the-shared-code">Flag 1.6 — Finding the shared code</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -513,16 +589,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Teach Python Where to Look</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — one setup command</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -560,9 +628,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>It is a standard Python environment variable that adds folders to the module search path. The lab sets it with <code>export ...=$PWD/python</code> before running any script.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-17-first-object-run">Flag 1.7 — First object run</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -576,16 +657,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Born on FMC</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — read a result file</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -623,9 +696,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>After the first run, open the result file with <code>column -s, -t &lt; outputs/reports/objects_result.csv</code> and read the <code>status</code> column.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-18-idempotency">Flag 1.8 — Idempotency</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -639,16 +725,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Run It Again, Sam</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — re-run a script and compare</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -686,9 +764,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>The detail column says "already exists".</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>python3 python/objects/create_objects.py inputs/objects.csv</code> again, then re-open <code>objects_result.csv</code>. The status changes because the objects already exist on FMC.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-19-the-database-host">Flag 1.9 — The database host</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -702,16 +793,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Where Does the Data Live?</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the input CSV or check FMC</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -749,9 +832,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Other objects: APP1_HOST 10.10.10.10, APP1_NET 10.10.20.0/24, DNS1 192.168.1.53.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td><code>cat inputs/objects.csv</code> lists every object with its value. Or search for <code>DB1</code> in FMC under <strong>Objects &gt; Object Management &gt; Network</strong>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-110-database-service">Flag 1.10 — Database service</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -765,16 +861,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Speak the Database's Language</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read a result file</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -812,9 +900,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Other services: DNS_UDP UDP/53, HTTPS_TCP TCP/443.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open <code>outputs/reports/services_result.csv</code> with <code>column -s, -t</code>, or look in FMC under <strong>Objects &gt; Object Management &gt; Port</strong>, and find <code>MYSQL_TCP</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-111-the-broken-rule">Flag 1.11 — The broken rule</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -828,16 +929,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Zone Not Found</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — read an error and work out the cause</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -875,9 +968,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Depends on the starter <code>rules.csv</code>. See the mission tracking note.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>python3 python/policy/validate_rules.py inputs/rules.csv</code> <strong>before</strong> fixing anything and read the error carefully: it names the row and the zone that FMC does not recognise. Compare it with <code>outputs/reports/security_zones.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-112-where-rules-go">Flag 1.12 — Where rules go</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -891,16 +997,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Point at the Policy</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — find a setting in <code>.env</code></td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -938,9 +1036,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open <code>python/.env</code>. The variable name describes what it stores: the ID of the access control policy that the rules are added to.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-113-rules-created">Flag 1.13 — Rules created</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Multiple Selections</p>
 <table>
 <thead>
 <tr>
@@ -954,16 +1065,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Name the New Rules</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Multiple Selections</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — check a result file or the FMC policy</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1001,9 +1104,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open <code>outputs/reports/rules_result.csv</code> with <code>column -s, -t</code>, or open <code>access_policy_1</code> in FMC under <strong>Policies &gt; Access Control</strong>. Exactly two of the options are correct.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-114-make-it-real">Flag 1.14 — Make it real</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -1017,16 +1133,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Nothing Happens Until You…</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — understand the FMC/FTD relationship</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1064,9 +1172,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>FMC is the manager; the FTD only enforces what has been pushed to it. Look at the button at the top right of the FMC GUI, and at the reminder printed by <code>create_rules.py</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-115-compliance-checks">Flag 1.15 — Compliance checks</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Multiple Selections</p>
 <table>
 <thead>
 <tr>
@@ -1080,16 +1201,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>The Auditor's Checklist</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Multiple Selections</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — run a report and interpret it</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1127,9 +1240,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>The report is read-only; it changes nothing on FMC.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>python3 python/reports/compliance_report.py</code>, then <code>column -s, -t &lt; outputs/reports/compliance_report.csv</code>. The first column holds the finding type. The table in USE CASE 6 of the lab guide lists them.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-116-spot-the-typo">Flag 1.16 — Spot the typo</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1143,16 +1269,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>The Misspelled Gateway</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★★☆ (4)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Hard — a detail that is easy to miss in a long report</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1190,9 +1308,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Pre-existing object in the dCloud FMC image.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Search the report for something that looks like "gateway": <code>grep -i gat outputs/reports/compliance_report.csv</code>. The object name is missing one letter and also contains an IP address.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-117-feedback">Flag 1.17 — Feedback</h3>
+<p><strong>Flag Type:</strong> Feedback Collection Flag</p>
 <table>
 <thead>
 <tr>
@@ -1206,16 +1337,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Mission 1 Feedback</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Feedback Collection Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Free points for sharing your view</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1252,6 +1375,18 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <tr>
 <td><strong>Internal Notes</strong></td>
 <td>Not included in the 320-point total.</td>
+</tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>There is no wrong answer. Any honest feedback is accepted, and it helps us improve the lab.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
 </tr>
 </tbody>
 </table>
@@ -1298,6 +1433,7 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 </table>
 <h2 id="flags_1">Flags</h2>
 <h3 id="flag-21-the-provider">Flag 2.1 — The provider</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1311,16 +1447,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Who Speaks to FMC?</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — shown in <code>terraform init</code> output</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1358,9 +1486,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>terraform init</code> and read the <em>Installing</em> / <em>Using previously-installed</em> line, or open <code>versions.tf</code> and look at <code>source</code> inside <code>required_providers</code>. Format: namespace/name.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-22-pinned-version">Flag 2.2 — Pinned version</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -1374,16 +1515,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Locked and Loaded</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read <code>init</code> output or the lock file</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1421,9 +1554,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>The exact version is printed by <code>terraform init</code> and recorded in <code>.terraform.lock.hcl</code> (look for <code>version =</code>).</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-23-the-forgotten-password">Flag 2.3 — The forgotten password</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1437,16 +1583,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Placeholder Pain</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read a warning in the guide or reproduce the error</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1484,9 +1622,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>It is the standard HTTP status code for <em>Unauthorized</em>. The warning box in Step 1 of the lab guide shows the full error message.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-24-getting-started">Flag 2.4 — Getting started</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -1500,16 +1651,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>First Command</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — workflow knowledge</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1547,9 +1690,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Before Terraform can plan or apply anything in a new folder, it must download the provider plugins into the <code>.terraform/</code> folder.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-25-first-plan">Flag 2.5 — First plan</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -1563,16 +1719,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Read the Plan</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — read the plan summary line</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1610,9 +1758,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>host, network, port, network group.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Count the resources Task 1 builds in <code>main.tf</code>: a host, a network, a port and a network group. The last line of <code>terraform plan</code> confirms the number.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-26-dependency-order">Flag 2.6 — Dependency order</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -1626,16 +1787,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Last One In</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — understand why Terraform orders resources</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1673,9 +1826,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Watch the <em>Creating...</em> lines during <code>terraform apply</code>. One resource waits for another because it references that resource's ID (<code>fmc_host.web01.id</code>).</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-27-web-server-address">Flag 2.7 — Web server address</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1689,16 +1855,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Home of WEB01</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — read <code>main.tf</code> or FMC</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1736,9 +1894,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Look at <code>resource "fmc_host" "web01"</code> in <code>main.tf</code>, or find <code>&lt;PREFIX&gt;_WEB01</code> in FMC under <strong>Objects &gt; Object Management &gt; Network</strong>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-28-in-place-update-symbol">Flag 2.8 — In-place update symbol</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1752,16 +1923,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>The Symbol of Change</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the plan output</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1799,9 +1962,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>A Terraform plan uses three main symbols: create, update in place and delete. Look at the character at the start of the <code>port</code> line in the plan.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-29-update-count">Flag 2.9 — Update count</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -1815,16 +1991,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Just One Change</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the plan summary</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1862,9 +2030,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Only one attribute of one resource changed. Read the <code>Plan:</code> summary line before you type <code>yes</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-210-drift-detected">Flag 2.10 — Drift detected</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1878,16 +2059,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Someone Touched the GUI</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — follow the drift step</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1925,9 +2098,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Read the line that starts with <code>~</code> in the drift plan. It shows the attribute name, the current (manual) value, and the value from the code.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-211-source-of-truth">Flag 2.11 — Source of truth</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -1941,16 +2127,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>The Code Always Wins</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★★☆ (4)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Hard — an exact string must be copied carefully</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -1988,9 +2166,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>The dash is a normal hyphen.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open <code>main.tf</code> and copy the <code>description</code> of <code>fmc_host.web01</code> exactly as written, without the quotes. The plan line after <code>-&gt;</code> shows the same text.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-212-loops-in-iac">Flag 2.12 — Loops in IaC</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2004,16 +2195,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Many From One</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read <code>main.tf</code></td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2051,9 +2234,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open <code>main.tf</code> and look at the first line inside <code>resource "fmc_host" "web_servers"</code>. It iterates over <code>var.web_servers</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-213-scale-out">Flag 2.13 — Scale out</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2067,16 +2263,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Welcome WEB03</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the apply outputs</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2114,9 +2302,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>WEB02 = 10.50.10.12.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>terraform output extra_web_servers</code>, or look at the <code>web_servers</code> block you uncommented in <code>terraform.tfvars</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-214-clean-up">Flag 2.14 — Clean up</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -2130,16 +2331,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Leave No Trace</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — needs all previous steps completed</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2177,9 +2370,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Students who skipped Step 7 get 4. Consider accepting <code>^(4|6)$</code> if needed.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Before you destroy, count everything Terraform manages with <code>terraform state list | wc -l</code>. That is the number <code>destroy</code> reports.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-215-keep-secrets-out-of-git">Flag 2.15 — Keep secrets out of Git</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Multiple Selections</p>
 <table>
 <thead>
 <tr>
@@ -2193,16 +2399,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Never Commit These</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Multiple Selections</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — understand what each file contains</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2240,9 +2438,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>cat .gitignore</code> in the <code>terraform/</code> folder. Think about which file holds your password, and which file stores everything Terraform knows about your objects (including sensitive values).</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-216-feedback">Flag 2.16 — Feedback</h3>
+<p><strong>Flag Type:</strong> Feedback Collection Flag</p>
 <table>
 <thead>
 <tr>
@@ -2256,16 +2467,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Mission 2 Feedback</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Feedback Collection Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Free points for sharing your view</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2302,6 +2505,18 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <tr>
 <td><strong>Internal Notes</strong></td>
 <td>Not included in the 310-point total.</td>
+</tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>There is no wrong answer. Any honest feedback is accepted, and it helps us improve the lab.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
 </tr>
 </tbody>
 </table>
@@ -2348,6 +2563,7 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 </table>
 <h2 id="flags_2">Flags</h2>
 <h3 id="flag-31-the-collection">Flag 3.1 — The collection</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2361,16 +2577,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Bring the Right Toolbox</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — one install command</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2408,9 +2616,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Look at the install command in Step 3, or run <code>ansible-galaxy collection list | grep -i fmc</code>. Format: namespace.collection.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-32-the-module">Flag 3.2 — The module</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -2424,16 +2645,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>One Module to Call Them All</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read a playbook</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2471,9 +2684,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Open any playbook (for example <code>cat ansible/playbooks/get_domain.yml</code>) and look at the module name on the line below <code>- name:</code> inside <code>tasks</code>. Give the full name with the collection prefix.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-33-where-ansible-runs">Flag 3.3 — Where Ansible runs</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2487,16 +2713,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>No SSH Required</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the inventory</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2534,9 +2752,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>cat ansible/inventory.yml</code>. The value tells Ansible to run the tasks on this machine instead of connecting over SSH.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-34-ping">Flag 3.4 — Ping</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2550,16 +2781,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Ping…</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — run one command</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2597,9 +2820,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>ansible all -i ansible/inventory.yml -m ping</code> and read the JSON after <code>SUCCESS =&gt;</code>. It is the classic reply to <em>ping</em>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-35-variables-file">Flag 3.5 — Variables file</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -2613,16 +2849,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Variables for Everyone</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — find the file you edited</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2660,9 +2888,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>List the files with <code>find ansible -maxdepth 3 -type f | sort</code>. Ansible automatically loads variables from a folder named after host groups, and the built-in group that contains every host is called <code>all</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-36-template-values">Flag 3.6 — Template values</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Multiple Selections</p>
 <table>
 <thead>
 <tr>
@@ -2676,16 +2917,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Replace the Placeholders</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Multiple Selections</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — compare a template with the lab values</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2723,9 +2956,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Lab values: <code>https://198.18.1.10</code>, <code>admin</code>, <code>Cisco@123</code>.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>cat ansible/group_vars/all.yml</code> before you edit it. Every value that is not the real lab FMC address, username or password must be replaced. More than one option is correct.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-37-the-missing-variable">Flag 3.7 — The missing variable</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2739,16 +2985,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Scope It to the Domain</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — one value to add after the first playbook</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2786,9 +3024,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Every playbook passes <code>domainUUID: "{{ ... }}"</code> under <code>path_params</code>. The answer is the variable name inside the curly braces.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-38-play-name">Flag 3.8 — Play name</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2802,16 +3053,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>What's Playing?</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — read the output header carefully</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2849,9 +3092,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>get_domain.yml</code> and read the very first line of output, which starts with <code>PLAY [</code>. Or open the playbook and read the play's <code>name:</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-39-security-zones">Flag 3.9 — Security zones</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Multiple Selections</p>
 <table>
 <thead>
 <tr>
@@ -2865,16 +3121,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Inside and Out</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Multiple Selections</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — run a read-only playbook</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2912,9 +3160,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td><code>server</code> is a deliberate distractor (it appears in Mission 1's failing rules.csv).</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>ansible-playbook -i ansible/inventory.yml ansible/playbooks/get_security_zones.yml</code> and look at the <code>name</code> fields, or check <code>outputs/reports/security_zones.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-310-the-api-operation">Flag 3.10 — The API operation</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2928,16 +3189,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Call It by Name</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — read the write playbook</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -2975,9 +3228,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>grep operation ansible/playbooks/create_network_objects.yml</code> and copy the value exactly, including the capital letters.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-311-the-sample-object">Flag 3.11 — The sample object</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -2991,16 +3257,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Before You Edit</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — read the playbook before changing it</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3038,9 +3296,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>Sample value: 10.20.20.0/24.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Read the playbook before you edit it (<code>cat ansible/playbooks/create_network_objects.yml</code>) and look at <code>name:</code> under <code>objects_payload</code>. Already edited it? Figure 13 in the lab guide shows the original.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-312-your-new-object">Flag 3.12 — Your new object</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -3054,16 +3325,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Written by Ansible</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★☆☆☆ (2)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Easy — check FMC or the playbook output</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3101,9 +3364,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>See the mission tracking note if students use their own subnet.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Look at <code>value:</code> in the <em>Show result</em> task output after running the create playbook, or open <code>ANSIBLE_TEST_NET_02</code> in FMC under <strong>Objects &gt; Object Management &gt; Network</strong>.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-313-ok-vs-changed">Flag 3.13 — ok vs changed</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -3117,16 +3393,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Green or Yellow?</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Very easy — compare two outputs</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3164,9 +3432,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Compare the play recap of a read-only playbook (<code>changed=0</code>) with the recap of the create playbook (<code>changed=1</code>). What did the create task do on FMC?</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-314-run-it-twice">Flag 3.14 — Run it twice</h3>
+<p><strong>Flag Type:</strong> Choice Flag – Single Selection</p>
 <table>
 <thead>
 <tr>
@@ -3180,16 +3461,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Not So Idempotent</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Choice Flag – Single Selection</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★☆☆ (3)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Medium — predict behaviour and compare with Python</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3227,9 +3500,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>This simple playbook sends the object to FMC without checking whether it already exists. Run it again with the same name and read the error that FMC returns.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-315-deprecation-warning">Flag 3.15 — Deprecation warning</h3>
+<p><strong>Flag Type:</strong> Regex Flag</p>
 <table>
 <thead>
 <tr>
@@ -3243,16 +3529,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Read the Pink Text</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Regex Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★★☆ (4)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Hard — a detail inside a warning most people skip</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3290,9 +3568,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>The text depends on the installed ansible-core/collection versions. Re-check if the image is updated.</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Run <code>get_network_objects.yml</code> and read the whole pink <code>[DEPRECATION WARNING]</code> line. The version number is near the end of the sentence.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-316-silence-the-interpreter-warning">Flag 3.16 — Silence the interpreter warning</h3>
+<p><strong>Flag Type:</strong> Static Flag</p>
 <table>
 <thead>
 <tr>
@@ -3306,16 +3597,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Tell Ansible Which Python</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Static Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★★★★☆ (4)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Hard — know the fix, not just the symptom</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3353,9 +3636,22 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td><strong>Internal Notes</strong></td>
 <td>—</td>
 </tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>Expand the warning note under Step 7 in the lab guide. It shows the line to add under <code>localhost</code> in <code>inventory.yml</code> to choose the Python interpreter.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="flag-317-feedback">Flag 3.17 — Feedback</h3>
+<p><strong>Flag Type:</strong> Feedback Collection Flag</p>
 <table>
 <thead>
 <tr>
@@ -3369,16 +3665,8 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <td>Mission 3 Feedback</td>
 </tr>
 <tr>
-<td><strong>Flag Type</strong></td>
-<td>Feedback Collection Flag</td>
-</tr>
-<tr>
 <td><strong>Difficulty level</strong></td>
 <td>★☆☆☆☆ (1)</td>
-</tr>
-<tr>
-<td><strong>What it Means?</strong></td>
-<td>Free points for sharing your view</td>
 </tr>
 <tr>
 <td><strong>Points</strong></td>
@@ -3415,6 +3703,18 @@ platform's case-insensitive option, or keep the <code>(?i)</code> prefix if the 
 <tr>
 <td><strong>Internal Notes</strong></td>
 <td>Not included in the 360-point total.</td>
+</tr>
+<tr>
+<td><strong>Hint Text</strong></td>
+<td>There is no wrong answer. Any honest feedback is accepted, and it helps us improve the lab.</td>
+</tr>
+<tr>
+<td><strong>Hint Cost</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Hint Authors</strong></td>
+<td>Ranil Fernando (ranifern@cisco.com)</td>
 </tr>
 </tbody>
 </table>
@@ -3579,44 +3879,63 @@ function copy(text,label){text=text.replace(/\u00a0/g,' ').trim();
  var done=function(){show('Copied'+(label?' '+label:'')+': '+(text.length>70?text.slice(0,70)+'…':text))};
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
  function fallback(){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
-function cellText(td){var c=td.cloneNode(true);c.querySelectorAll('.cbtn,.opt button').forEach(function(b){b.remove()});c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});
+function mark(els){main.querySelectorAll('.last-copied').forEach(function(e){e.classList.remove('last-copied')});
+ els.forEach(function(e){e.classList.add('last-copied','was-copied')})}
+function strip(c){c.querySelectorAll('.cbtn,.opt button,.hcount').forEach(function(b){b.remove()})}
+function cellText(td){var c=td.cloneNode(true);strip(c);c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});
  c.querySelectorAll('li.opt').forEach(function(li){li.append('\n')});return c.textContent.replace(/[ \t]+\n/g,'\n').trim()}
-// Turn "Field | Value" tables into copyable field tables.
+// Hint text keeps its Markdown (`code`, **bold**, *italic*) because the platform's hint editor accepts Markdown.
+function cellMarkdown(td){var c=td.cloneNode(true);strip(c);
+ c.querySelectorAll('code').forEach(function(e){e.replaceWith('`'+e.textContent+'`')});
+ c.querySelectorAll('strong,b').forEach(function(e){e.replaceWith('**'+e.textContent+'**')});
+ c.querySelectorAll('em,i').forEach(function(e){e.replaceWith('*'+e.textContent+'*')});
+ return c.textContent.replace(/\s+/g,' ').trim()}
+function valueOf(tr){return tr.classList.contains('hint')&&/^Hint Text/.test(tr.cells[0].textContent.trim())?cellMarkdown(tr.cells[1]):cellText(tr.cells[1])}
+// Field tables: a copy button on every value.
 main.querySelectorAll('table').forEach(function(t){var h=t.querySelectorAll('th');if(h.length!==2||h[0].textContent.trim()!=='Field')return;
- t.classList.add('fields');t.querySelector('thead').remove();
+ t.classList.add('fields');t.querySelector('thead').remove();var sep=false;
  t.querySelectorAll('tbody tr').forEach(function(tr){var k=tr.cells[0],v=tr.cells[1];v.classList.add('v');var key=k.textContent.trim();
-  if(/^Expected Flag/.test(key)){v.classList.add('answer');
+  if(/^Hint /.test(key)){tr.classList.add('hint');
+   if(!sep){sep=true;var s=document.createElement('tr');s.className='hint-sep';s.innerHTML='<td colspan="2">💡 Hint — copy these into the platform\'s “Create Hint” form</td>';tr.before(s)}
+   if(key==='Hint Text'){var n=cellMarkdown(v).length,c=document.createElement('span');c.className='hcount'+(n>1024?' over':'');c.textContent=n+' / 1024 characters';v.append(c)}}
+  if(/^Expected Flag/.test(key)){tr.classList.add('answer');
    if(/^Options:/.test(v.textContent.trim())){var parts=v.innerHTML.split(/<br\s*\/?>/i).slice(1),ul=document.createElement('ul');ul.className='opts';
     parts.forEach(function(p){var li=document.createElement('li');li.className='opt';li.innerHTML='<span>'+p.trim()+'</span>';
-     var ok=li.textContent.indexOf('\u2705')>=0;if(ok)li.classList.add('ok');
+     if(li.textContent.indexOf('\u2705')>=0)li.classList.add('ok');
      var clean=li.textContent.replace(/^\s*[A-Z]\.\s*/,'').replace('\u2705','').trim();
-     var b=document.createElement('button');b.textContent='Copy';b.onclick=function(){copy(clean,'option')};li.append(b);ul.append(li)});
+     var b=document.createElement('button');b.textContent='Copy';b.onclick=function(){copy(clean,'option');mark([li,tr])};li.append(b);ul.append(li)});
     v.innerHTML='<b>Options</b> (✅ = correct; copy each option into the platform):';v.append(ul)}}
-  var b=document.createElement('button');b.className='cbtn';b.textContent='Copy';b.title='Copy '+key;b.onclick=function(){copy(cellText(v),key)};v.append(b)});
+  var b=document.createElement('button');b.className='cbtn';b.textContent='Copy';b.title='Copy '+key;b.onclick=function(){copy(valueOf(tr),key);mark([tr])};v.append(b)});
 });
-main.addEventListener('click',function(e){var c=e.target.closest('td.v code');if(c)copy(c.textContent,'')});
-// Wrap each "### Flag" heading and its table into a collapsible card.
+main.addEventListener('click',function(e){var c=e.target.closest('td.v code');if(c){copy(c.textContent,'');mark([c.closest('tr')])}});
+// Each "### Flag" heading + "Flag Type" line + table becomes a collapsible card.
 var flags=[];
-main.querySelectorAll('h3').forEach(function(h){var t=h.nextElementSibling;if(!t||t.tagName!=='TABLE')return;
- var d=document.createElement('details');d.className='flag';d.id=h.id;var get=function(k){var r=[].find.call(t.rows,function(r){return r.cells[0].textContent.trim()===k});return r?r.cells[1]:null};
- var typ=get('Flag Type'),pts=get('Points'),dif=get('Difficulty level');
+main.querySelectorAll('h3').forEach(function(h){var meta=h.nextElementSibling,t=meta&&meta.tagName==='P'?meta.nextElementSibling:meta;if(!t||t.tagName!=='TABLE')return;
+ var ftype='';if(meta!==t&&/^Flag Type:/.test(meta.textContent.trim())){ftype=meta.textContent.replace(/^Flag Type:\s*/,'').trim()}else meta=null;
+ var d=document.createElement('details');d.className='flag';d.id=h.id;
+ var get=function(k){var r=[].find.call(t.rows,function(r){return r.cells.length>1&&r.cells[0].textContent.trim()===k});return r||null};
  var s=document.createElement('summary');s.innerHTML='<span class="t"></span>';s.querySelector('.t').textContent=h.textContent;
- [[dif,''],[typ,''],[pts,'p']].forEach(function(x){if(!x[0])return;var c=document.createElement('span');c.className='chip '+x[1];c.textContent=cellText(x[0]).split('\n')[0].replace(/ \(or.*$/,'')+(x[1]?' pts':'');s.append(c)});
+ function chip(txt,cls){var c=document.createElement('span');c.className='chip '+cls;c.textContent=txt;s.append(c)}
+ var dif=get('Difficulty level'),pts=get('Points'),hc=get('Hint Cost');
+ if(dif)chip(cellText(dif.cells[1]),'');if(ftype)chip(ftype,'ty');if(pts)chip(cellText(pts.cells[1]).replace(/ \(or.*$/,'')+' pts','p');if(hc)chip('💡 hint −'+cellText(hc.cells[1]),'h');
  var inner=document.createElement('div');inner.className='inner';
  var bar=document.createElement('div');bar.className='bar';
- bar.innerHTML='<button data-a="all">Copy all fields</button><button data-a="ans">Copy answer</button><label><input type="checkbox"> Created on the platform</label>';
+ bar.innerHTML=(ftype?'<span class="ftype">🏷️ Flag Type: <b></b></span>':'')+'<button data-a="all">Copy all fields</button><button data-a="ans">Copy answer</button><button data-a="hint" class="hb">Copy hint text</button><label><input type="checkbox"> Created on the platform</label>';
+ if(ftype)bar.querySelector('.ftype b').textContent=ftype;
  bar.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;
-  if(a==='ans'){var ac=get('Expected Flag (Answer)'),ok=ac.querySelectorAll('.opt.ok');copy(ok.length?[].map.call(ok,function(li){return li.textContent.replace(/Copy\s*$/,'').replace(/^\s*[A-Z]\.\s*/,'').replace('\u2705','').trim()}).join('\n'):cellText(ac),'answer')}
-  else copy([].map.call(t.rows,function(r){return r.cells[0].textContent.trim()+': '+cellText(r.cells[1])}).join('\n\n'),'all fields')});
+  if(a==='ans'){var r=get('Expected Flag (Answer)'),ok=r.querySelectorAll('.opt.ok');
+   copy(ok.length?[].map.call(ok,function(li){return li.querySelector('span').textContent.replace(/^\s*[A-Z]\.\s*/,'').replace('\u2705','').trim()}).join('\n'):cellText(r.cells[1]),'answer');mark([r].concat([].slice.call(ok)))}
+  else if(a==='hint'){var r2=get('Hint Text');copy(valueOf(r2),'hint text');mark([r2])}
+  else{var rows=[].filter.call(t.rows,function(r){return r.cells.length>1});
+   copy((ftype?'Flag Type: '+ftype+'\n\n':'')+rows.map(function(r){return r.cells[0].textContent.trim()+': '+valueOf(r)}).join('\n\n'),'all fields');mark(rows)}});
  var cb=bar.querySelector('input'),key='ctf-done-'+h.id;cb.checked=localStorage.getItem(key)==='1';d.classList.toggle('done',cb.checked);
  cb.onchange=function(){localStorage.setItem(key,cb.checked?'1':'0');d.classList.toggle('done',cb.checked)};
- h.replaceWith(d);d.append(s,inner);inner.append(bar,t);flags.push(d)});
-// Mission detail tables (Mission Name etc.) are copyable too: already handled above.
-// Sidebar navigation.
+ if(meta)meta.remove();h.replaceWith(d);d.append(s,inner);inner.append(bar,t);flags.push(d)});
 main.querySelectorAll('h1, details.flag').forEach(function(el){if(!el.id)return;var a=document.createElement('a');a.href='#'+el.id;
  if(el.tagName==='H1'){a.className='m';a.textContent=el.textContent.replace(/^Mission (\d) — /,'M$1 · ')}else{a.className='f';a.textContent=el.querySelector('.t').textContent;a.onclick=function(){el.open=true}}nav.append(a)});
 document.getElementById('ea').onclick=function(){flags.forEach(function(d){d.open=true})};
 document.getElementById('ca').onclick=function(){flags.forEach(function(d){d.open=false})};
+document.getElementById('cl').onclick=function(){main.querySelectorAll('.last-copied,.was-copied').forEach(function(e){e.classList.remove('last-copied','was-copied')})};
 document.getElementById('q').oninput=function(){var q=this.value.toLowerCase();flags.forEach(function(d){d.classList.toggle('hide',q&&d.textContent.toLowerCase().indexOf(q)<0)})};
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true}
 })();
